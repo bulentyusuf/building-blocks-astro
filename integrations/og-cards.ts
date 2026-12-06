@@ -15,11 +15,15 @@ import { CARD_SIZE, ogCard, type CardContent } from "../src/lib/og-card";
 const FONT = new URL("../src/assets/bricolage-bold.woff", import.meta.url);
 
 // A cover that cannot be fetched leaves the solid panel rather than failing
-// the build over one image.
+// the build over one image. One that stalls counts as failed, or it hangs the build.
+const COVER_TIMEOUT_MS = 10_000;
+
 async function coverDataUrl(url: string | null): Promise<string | null> {
   if (!url) return null;
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(COVER_TIMEOUT_MS),
+    });
     if (!response.ok) throw new Error(`${response.status}`);
     const bytes = Buffer.from(await response.arrayBuffer());
     return `data:image/jpeg;base64,${bytes.toString("base64")}`;
