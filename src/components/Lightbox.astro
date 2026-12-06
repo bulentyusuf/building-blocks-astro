@@ -152,10 +152,10 @@
     }
     judge();
     // A phone's toolbar fires resize while scrolling, so once a frame at most.
-    let frame = 0;
+    let pending = 0;
     window.addEventListener("resize", () => {
-      frame ||= requestAnimationFrame(() => {
-        frame = 0;
+      pending ||= requestAnimationFrame(() => {
+        pending = 0;
         judge();
       });
     });
