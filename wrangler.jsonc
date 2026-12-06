@@ -21,5 +21,7 @@
   // domain, so the workers.dev copy is off; branch previews stay on.
   "workers_dev": false,
   "preview_urls": true,
-  "observability": { "enabled": true },
+  // A preview link carries the preview secret in its query, so no log or trace
+  // keeps a query string.
+  "observability": { "enabled": true, "redact_query_string": true },
 }
