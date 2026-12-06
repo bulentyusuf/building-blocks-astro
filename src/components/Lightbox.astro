@@ -129,16 +129,18 @@
           ),
         });
         if (worth && !offered) {
-          // Bare on purpose: aria-label overrides the contents, and the image
-          // already carries the alt.
+          // Named from its contents, so the alt is part of the name. An
+          // aria-label would replace the name, and the alt with it.
           const button = document.createElement("button");
           button.type = "button";
-          button.setAttribute("aria-label", "Enlarge image");
+          const verb = document.createElement("span");
+          verb.className = "sr-only";
+          verb.textContent = image.alt ? "Enlarge image: " : "Enlarge image";
           button.className = "mx-auto block w-full cursor-zoom-in";
           button.style.maxWidth = image.style.maxWidth;
           button.addEventListener("click", () => open(image));
           image.before(button);
-          button.append(image);
+          button.append(verb, image);
         } else if (
           !worth &&
           offered &&
