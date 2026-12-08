@@ -44,7 +44,7 @@
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.172.0"
   },
   "overrides": {
     "postcss-selector-parser": "^7.1.6",
