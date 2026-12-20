@@ -310,6 +310,54 @@ describe("retry backoff", () => {
     expect(delays).toEqual([500]);
   });
 
+  const rateLimited = (reset: string) =>
+    new Response("{}", {
+      status: 429,
+      statusText: "Too Many Requests",
+      headers: { "X-Contentful-RateLimit-Reset": reset },
+    });
+
+  it("waits out a rate-limit reset longer than the backoff", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(rateLimited("3"))
+      .mockResolvedValueOnce(rateLimited("2"))
+      .mockResolvedValueOnce(ok(AUTHORS));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(getAllAuthors(false)).resolves.toHaveLength(1);
+    expect(delays).toEqual([3000, 2000]);
+  });
+
+  it("keeps the backoff when the reset is shorter, missing or not a number", async () => {
+    // Known-bad control: a 503's header, or a junk value, must not set the wait.
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(rateLimited("junk"))
+      .mockResolvedValueOnce(
+        new Response("{}", {
+          status: 503,
+          headers: { "X-Contentful-RateLimit-Reset": "30" },
+        }),
+      )
+      .mockResolvedValueOnce(ok(AUTHORS));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(getAllAuthors(false)).resolves.toHaveLength(1);
+    expect(delays).toEqual([500, 1000]);
+  });
+
+  it("waits no longer than a minute for a reset", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(rateLimited("3600"))
+      .mockResolvedValueOnce(ok(AUTHORS));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(getAllAuthors(false)).resolves.toHaveLength(1);
+    expect(delays).toEqual([60_000]);
+  });
+
   it("does not delay at all when a 4xx fails immediately", async () => {
     const fetchMock = vi.fn().mockResolvedValue(httpError(401, "Unauthorized"));
     vi.stubGlobal("fetch", fetchMock);
