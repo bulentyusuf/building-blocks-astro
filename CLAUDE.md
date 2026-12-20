@@ -13,8 +13,7 @@ The stack is Astro, the Cloudflare adapter, Contentful's GraphQL API, Tailwind
 and Shiki. Before adding a dependency, say what it does that nothing present
 can. No UI framework ships to the browser.
 
-- **Prefer the platform.** The scroll offset is one `scroll-padding-top`, the
-  lightbox a native `<dialog>`, the menus `<details>`. Behaviour is native
+- **Prefer the platform.** The menus are `<details>`. Behaviour is native
   HTML, CSS or a small `<script>` in the component that owns it.
 - **Count the duplication before abstracting it.** An abstraction needing a
   branch per caller is just the callers, spelled worse.
@@ -47,10 +46,7 @@ can. No UI framework ships to the browser.
   fail in the Worker. Do not switch prerendering to Node.
 - **Check on-demand changes with `npm run preview`**, which serves the build
   in the Workers runtime, not only with the tests.
-- **Two Node steps follow the page build**, both in `integrations/`: the
-  social cards are drawn and the search index is written.
-- **The feed and the sitemap are written directly**, in `src/lib/feed.ts` and
-  `src/lib/sitemap.ts`. The sitemap lists only what has a page.
+- **The sitemap lists only what has a page.**
 
 ## Security
 
@@ -189,8 +185,7 @@ block 2`), or a code block's filename.
 ## Testing and workflow
 
 - **`npm run build`, `npm test` and `npm run format:check` pass before every
-  commit.** The build type-checks first. `.github/workflows/checks.yml` runs
-  the format check, the type check and the tests on every pull request.
+  commit.**
 - **Prettier formats, it does not lint.** Run `npm run format` before pushing.
   After formatting a template, check the page: whitespace there is content.
 - **Tests check behaviour**, and a pattern-matching guard keeps a known-bad
