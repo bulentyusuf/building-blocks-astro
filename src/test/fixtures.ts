@@ -262,6 +262,7 @@ const body = (german: boolean) =>
 
 const fullPost = (german: boolean): Post => ({
   ...POSTS[0],
+  sys: { id: "post-first" },
   ...(german && {
     title: "Der erste Beitrag, mit einem von allem",
     excerpt: "Alles Wissenswerte über den ersten Beitrag, in einem Satz.",
@@ -274,7 +275,11 @@ const fullPost = (german: boolean): Post => ({
 const PAGES: Page[] = ["about", "privacy"].map((slug) => ({
   slug,
   title: slug === "about" ? "About" : "Privacy",
-  sys: { publishedAt: "2026-01-05T00:00:00.000Z", firstPublishedAt: null },
+  sys: {
+    id: `page-${slug}`,
+    publishedAt: "2026-01-05T00:00:00.000Z",
+    firstPublishedAt: null,
+  },
   body: content(
     doc(
       p(text(FILLER)),

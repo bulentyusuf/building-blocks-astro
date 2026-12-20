@@ -16,6 +16,7 @@ import { coverPromptId } from "../lib/cover-prompt";
 import { formatLongDate } from "../lib/date";
 import { extractHeadings, hasTableOfContents } from "../lib/headings";
 import { highlightCodeBlocks } from "../lib/highlight";
+import { inspectorTags } from "../lib/live-preview";
 import { jsonLdHtml, postAuthorsNode } from "../lib/json-ld";
 import { readingTimeMinutes } from "../lib/reading-time";
 import { renderRichText } from "../lib/rich-text";
@@ -35,9 +36,19 @@ interface Props {
   german: boolean;
   /** The other language version, when there is one. */
   languageLink?: { href: string; lang: string; label: string };
+  /** A draft: its fields are tagged for Contentful's inspector mode. */
+  preview?: boolean;
 }
 
-const { post, morePosts, allPosts, slug, german, languageLink } = Astro.props;
+const {
+  post,
+  morePosts,
+  allPosts,
+  slug,
+  german,
+  languageLink,
+  preview = false,
+} = Astro.props;
 
 const path = german ? `/de/posts/${slug}` : `/posts/${slug}`;
 const lang = german ? GERMAN_LOCALE : undefined;
@@ -61,6 +72,10 @@ const jsonLd = {
   mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${path}` },
   ...(german && { inLanguage: GERMAN_LOCALE }),
 };
+
+// The cover is not localised, so it keeps the default locale.
+const field = (fieldId: string, localised = true) =>
+  inspectorTags(preview, post.sys?.id, fieldId, localised ? lang : undefined);
 
 const showUpdated = post.updatedDate && post.updatedDate !== post.date;
 const minutes = readingTimeMinutes(post.content.json);
@@ -110,6 +125,7 @@ const indexed = german
     <h1
       data-pagefind-body={german ? undefined : true}
       lang={lang}
+      {...field("title")}
       class:list={[
         "max-w-[62.5rem] text-4xl leading-[0.98] font-[800] tracking-[-0.03em] text-balance wrap-break-word md:text-6xl",
         german && "hyphens-auto md:hyphens-manual",
@@ -119,6 +135,7 @@ const indexed = german
     </h1>
     <p
       lang={lang}
+      {...field("excerpt")}
       class="mt-5 max-w-[51.25rem] text-xl leading-[1.45] text-pretty md:text-2xl"
     >
       {widont(post.excerpt)}
@@ -141,7 +158,10 @@ const indexed = german
     {post.coverImage && (
       // A picture frame on the page: ink, never a shadow. 3:2 on phones,
       // 16:9 from md.
-      <div class="relative overflow-hidden rounded-container border-[3px] border-outline">
+      <div
+        {...field("coverImage", false)}
+        class="relative overflow-hidden rounded-container border-[3px] border-outline"
+      >
         <div class="relative overflow-hidden bg-brand-dark/5 aspect-3/2 md:aspect-video">
           <ContentfulImage
             src={post.coverImage.url}
@@ -206,6 +226,7 @@ const indexed = german
           <!-- Heading sizes are em, tracking the prose base. -->
           <div
             lang={lang}
+            {...field("content")}
             class="prose text-pretty prose-h2:text-[1.6em] prose-h3:text-[1.375em] prose-h3:font-[600] prose-h4:text-[1.15em]"
             set:html={body}
           />

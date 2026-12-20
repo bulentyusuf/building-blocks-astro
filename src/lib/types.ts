@@ -182,6 +182,7 @@ export interface Page {
   title: string;
   body: Content;
   sys: {
+    id: string;
     publishedAt: string | null;
     firstPublishedAt: string | null;
   };

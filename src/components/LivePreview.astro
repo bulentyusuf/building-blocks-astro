@@ -1,0 +1,17 @@
+---
+// Draft pages only, so no published page loads the SDK.
+---
+
+<script>
+  import { ContentfulLivePreview } from "@contentful/live-preview";
+  import { DEFAULT_LOCALE } from "../lib/constants";
+
+  // Does nothing outside Contentful's frame. Live updates stay on because
+  // the save event rides on them, but nothing subscribes to edits: a
+  // server-rendered page cannot redraw itself, so it reloads on each save.
+  ContentfulLivePreview.init({ locale: DEFAULT_LOCALE })?.then(() =>
+    ContentfulLivePreview.subscribe("save", {
+      callback: () => location.reload(),
+    }),
+  );
+</script>

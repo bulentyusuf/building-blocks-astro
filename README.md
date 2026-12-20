@@ -487,6 +487,11 @@ https://<site>/api/draft?secret=<CONTENTFUL_PREVIEW_SECRET>&type=page&slug={entr
 It opens the draft at `/preview/pages/<slug>`. Listing pages, the home page
 and the archive, are not previewed with draft posts in them.
 
+In Contentful's live preview pane, a draft reloads each time the entry saves,
+and inspector mode puts an Edit button on the title, excerpt, cover and body
+that opens that field. Both come from Contentful's Live Preview SDK, which
+loads on draft pages only.
+
 ### Indexing
 
 A build is closed to search engines by default: every response carries

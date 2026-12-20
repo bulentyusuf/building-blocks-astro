@@ -4,6 +4,7 @@ import { Font } from "astro:assets";
 import BackToTop from "../components/BackToTop.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import LivePreview from "../components/LivePreview.astro";
 import { getAllAuthors } from "../lib/api";
 import {
   DEFAULT_LOCALE,
@@ -161,6 +162,7 @@ const strand = currentStrand(
         </button>
       </form>
     )}
+    {preview && <LivePreview />}
     <BackToTop />
     {__ANALYTICS_TOKEN__ && !preview && (
       <script
