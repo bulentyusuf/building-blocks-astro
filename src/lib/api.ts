@@ -177,6 +177,7 @@ const PAGE_GRAPHQL_FIELDS = `
   slug
   title
   sys {
+    id
     publishedAt
     firstPublishedAt
   }

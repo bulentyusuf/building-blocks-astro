@@ -3,6 +3,7 @@ import UpdatedStamp from "./UpdatedStamp.astro";
 import Layout from "../layouts/Layout.astro";
 import { getPage } from "../lib/api";
 import { SITE_TITLE, SITE_URL } from "../lib/constants";
+import { inspectorTags } from "../lib/live-preview";
 import { renderRichText } from "../lib/rich-text";
 
 // A page written in Contentful: About and Privacy. A reading page, so the
@@ -33,7 +34,10 @@ const title = `${page.title} | ${SITE_TITLE}`;
 >
   <div class="max-w-frame mx-auto px-4 md:px-10 pt-8 pb-12">
     <div class="mx-auto max-w-[49.25rem]">
-      <h1 class="text-5xl leading-[0.98] font-[800] tracking-[-0.03em] md:text-6xl lg:text-7xl">
+      <h1
+        {...inspectorTags(preview, page.sys.id, "title")}
+        class="text-5xl leading-[0.98] font-[800] tracking-[-0.03em] md:text-6xl lg:text-7xl"
+      >
         {page.title}
       </h1>
       {lastUpdated && (
@@ -43,6 +47,7 @@ const title = `${page.title} | ${SITE_TITLE}`;
       )}
       <article class="mt-9 pt-2 md:rounded-container md:border-2 md:border-edge-quiet md:bg-card md:px-14 md:py-12">
         <div
+          {...inspectorTags(preview, page.sys.id, "body")}
           class="prose text-pretty"
           set:html={renderRichText({
             content: page.body,

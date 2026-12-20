@@ -76,6 +76,9 @@ can. No UI framework ships to the browser.
   non-empty `ANALYTICS_TOKEN` build variable.** Never `/preview/*`.
 - **Draft pages are gated in the middleware**, not in each page. A new draft
   route goes under `/preview/` and is covered without further work.
+- **The Live Preview SDK loads on draft pages only**, and its field tags come
+  from `inspectorTags`, which returns nothing for a published page. A draft
+  reloads on save: a server-rendered page cannot take live edits.
 - **Every JSON-LD block goes through `jsonLdHtml`**, which escapes the
   HTML-significant characters.
 - **Markup built as a string escapes everything it interpolates**, through
