@@ -225,8 +225,9 @@ npm run preview
 the commonest failure. The build cannot read the Worker's secrets, and the
 Worker cannot read the build variables, so `CONTENTFUL_SPACE_ID` and
 `CONTENTFUL_ACCESS_TOKEN` go in both places. A build that stops with an
-error naming `CONTENTFUL_SPACE_ID` is missing a build variable. A deploy refused
-over a missing secret is missing a runtime secret. See [Secrets](#secrets),
+error naming `CONTENTFUL_SPACE_ID` is missing a build variable. Draft previews,
+the purge endpoint or pages rendered on request that fail once live are missing
+a runtime secret. See [Secrets](#secrets),
 which also covers branch previews.
 
 ### 8. Publish from Contentful
@@ -525,9 +526,10 @@ because saving settings in the dashboard can otherwise switch them off. The
 `workers.dev` copy of the site is off, since beuseful.net serves it. Branch
 preview addresses stay on.
 
-Every secret named in `cloudflare.config.ts` must exist before a deploy, or the
-deploy is refused. That includes `CONTENTFUL_WEBHOOK_SECRET`, whether or not
-`ROUTE_CACHE` is on.
+Set every secret named in `cloudflare.config.ts` before the first deploy,
+including `CONTENTFUL_WEBHOOK_SECRET` whether or not `ROUTE_CACHE` is on. A
+missing one may not stop the deploy, but whatever reads it fails once the site
+is live.
 
 ## Licence
 
