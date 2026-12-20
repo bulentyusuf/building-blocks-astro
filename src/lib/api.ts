@@ -195,6 +195,8 @@ const PAGE_GRAPHQL_FIELDS = `
 
 const GRAPHQL_MAX_ATTEMPTS = 3;
 const GRAPHQL_RETRY_BASE_MS = 500;
+// The longest a rate-limit reset is waited for, so one odd header cannot stall a build.
+const GRAPHQL_MAX_RESET_MS = 60_000;
 
 type RetryDelay = (ms: number) => Promise<void>;
 
@@ -256,6 +258,8 @@ async function fetchGraphQL<T>(
   const url = `https://graphql.contentful.com/content/v1/spaces/${spaceId}`;
 
   let lastError: Error | undefined;
+  // How long Contentful's last 429 said to wait, which the backoff never undercuts.
+  let resetMs = 0;
 
   for (let attempt = 1; attempt <= GRAPHQL_MAX_ATTEMPTS; attempt++) {
     if (attempt > 1) {
@@ -263,7 +267,10 @@ async function fetchGraphQL<T>(
       console.warn(
         `[contentful] retry ${attempt}/${GRAPHQL_MAX_ATTEMPTS}: ${lastError?.message.slice(0, 200)}`,
       );
-      await retryDelay(GRAPHQL_RETRY_BASE_MS * 2 ** (attempt - 2));
+      await retryDelay(
+        Math.max(GRAPHQL_RETRY_BASE_MS * 2 ** (attempt - 2), resetMs),
+      );
+      resetMs = 0;
     }
 
     let response: Response;
@@ -293,6 +300,10 @@ async function fetchGraphQL<T>(
       lastError = new Error(
         `Contentful GraphQL request failed: ${response.status} ${response.statusText}${reset ? ` (reset ${reset}s)` : ""} ${detail}`,
       );
+      const seconds = Number(reset);
+      if (response.status === 429 && seconds > 0) {
+        resetMs = Math.min(seconds * 1000, GRAPHQL_MAX_RESET_MS);
+      }
       if (GRAPHQL_RETRY_STATUSES.has(response.status)) continue;
       throw lastError;
     }
