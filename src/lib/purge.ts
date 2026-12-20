@@ -1,4 +1,4 @@
-import { POSTS_TAG, listingTag } from "./cache-tags";
+import { AUTHORS_TAG, POSTS_TAG, listingTag } from "./cache-tags";
 import { safeCompare } from "./secret";
 
 // Where a change in Contentful becomes the cache tags to purge. The tags
@@ -13,6 +13,8 @@ const TOPIC = /^ContentManagement\.(Entry|Asset)\.(publish|unpublish|delete)$/;
 
 const ENTRY_TYPES = new Set(["Entry", "DeletedEntry"]);
 const ASSET_TYPES = new Set(["Asset", "DeletedAsset"]);
+
+const AUTHOR_CONTENT_TYPE = "author";
 
 // Contentful's own rule for an id, so nothing else can reach a purge.
 const ID = /^[A-Za-z0-9._-]{1,64}$/;
@@ -43,6 +45,13 @@ function linkedIds(fields: unknown): string[] {
     });
 }
 
+// An author's entry, which every page's footer lists. Removing one needs no
+// help: each footer already carries its id.
+function isAuthor(sys: Record<string, unknown>): boolean {
+  const type = isRecord(sys.contentType) ? sys.contentType.sys : undefined;
+  return isRecord(type) && type.id === AUTHOR_CONTENT_TYPE;
+}
+
 /**
  * The tags one webhook payload purges, or undefined when it is not an entry
  * or an asset. The changed thing's own tag reaches every page showing it. An
@@ -58,7 +67,12 @@ export function purgeTags(payload: unknown): string[] | undefined {
   if (!ENTRY_TYPES.has(sys.type as string)) return undefined;
 
   const fields = isRecord(payload) ? payload.fields : undefined;
-  const tags = [sys.id, POSTS_TAG, ...linkedIds(fields).map(listingTag)];
+  const tags = [
+    sys.id,
+    POSTS_TAG,
+    ...(isAuthor(sys) ? [AUTHORS_TAG] : []),
+    ...linkedIds(fields).map(listingTag),
+  ];
   return [...new Set(tags)].slice(0, MAX_TAGS);
 }
 

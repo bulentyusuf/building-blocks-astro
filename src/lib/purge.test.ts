@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect, vi } from "vitest";
-import { POSTS_TAG, listingTag } from "./cache-tags";
+import { AUTHORS_TAG, POSTS_TAG, listingTag } from "./cache-tags";
 import { WEBHOOK_SECRET_HEADER, handlePurge, purgeTags } from "./purge";
 
 // Contentful's webhook, as the purge endpoint sees it.
@@ -63,6 +63,25 @@ describe("the tags a change purges", () => {
       listingTag("tag2"),
       listingTag("author1"),
     ]);
+  });
+
+  it("reach every footer for an author, and only for an author", () => {
+    const author = {
+      sys: {
+        type: "Entry",
+        id: "author9",
+        contentType: { sys: { id: "author" } },
+      },
+      fields: { picture: { "en-GB": link("portrait9") } },
+    };
+    expect(purgeTags(author)).toEqual([
+      "author9",
+      POSTS_TAG,
+      AUTHORS_TAG,
+      listingTag("portrait9"),
+    ]);
+    // Known-bad control: a post, which also links to authors, does not.
+    expect(purgeTags(post)).not.toContain(AUTHORS_TAG);
   });
 
   it("never include what the body only embeds", () => {
