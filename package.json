@@ -19,7 +19,7 @@
     "import:seed": "npx --yes contentful-import@10.6.0 --content-file contentful/seed.json --environment-id master"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@contentful/live-preview": "^4.10.28",
     "@contentful/rich-text-html-renderer": "^17.2.3",
     "@contentful/rich-text-types": "^17.2.7",
@@ -35,8 +35,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/node": "^22.20.7",
     "axe-core": "^4.14.1",
+    "cf": "^1.2.0",
     "pagefind": "^1.6.0",
     "playwright-core": "^1.65.1",
     "prettier": "^3.10.1",
@@ -44,8 +46,7 @@
     "satori": "^0.63.2",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.172.0"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "postcss-selector-parser": "^7.1.6",

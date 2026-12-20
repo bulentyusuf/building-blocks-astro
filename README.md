@@ -194,13 +194,14 @@ npm run preview
 
 ### 7. Deploy to Cloudflare Workers
 
-1. **Name the Worker.** Its name is `name` in `wrangler.jsonc`, and the
+1. **Name the Worker.** Its name is `name` in `cloudflare.config.ts`, and the
    Worker you create in Cloudflare must have the same name, or the build
    refuses to deploy. Pick one and set both.
 2. **Connect the fork.** In Cloudflare, Workers & Pages, create a Worker by
    importing your GitHub repository, which sets up Workers Builds. In the
    Worker's Settings, Build, set the build command to `npm run build` and the
-   deploy command to `npx wrangler deploy`.
+   deploy command to `npx cf deploy --prebuilt`. For branch previews, set the
+   preview command to `npx cf previews deploy`.
 3. **Add the runtime secrets.** In the Worker's Settings, Variables & Secrets,
    add all five `CONTENTFUL_*` values as secrets. These are what the running
    site reads, for draft previews and the purge endpoint.
@@ -217,7 +218,7 @@ npm run preview
    production only. Without it the site sends no analytics.
 7. **Add your domain.** In the Worker's Settings, Domains & Routes, add a
    Custom Domain. The domain must be on Cloudflare already, as a zone in your
-   account. `wrangler.jsonc` turns the `workers.dev` address off, so until a
+   account. `cloudflare.config.ts` turns the `workers.dev` address off, so until a
    domain is added the site has no public address. See Make it yours.
 
 **Runtime secrets and build variables are separate**, and confusing them is
@@ -281,8 +282,8 @@ you deploy.
   Web Analytics, set the build variable `ANALYTICS_TOKEN`, see
   [Indexing](#indexing). To use something else, add its script to
   `src/layouts/Layout.astro` and its hosts to `src/lib/security-headers.ts`.
-- **Worker name and address.** `name` in `wrangler.jsonc` must match your
-  Worker's name in Cloudflare. `workers_dev` is `false` in the same file,
+- **Worker name and address.** `name` in `cloudflare.config.ts` must match
+  your Worker's name in Cloudflare. `workersDev` is `false` in the same file,
   because the original site has its own domain. Without a custom domain,
   set it to `true` so the site is reachable at its `workers.dev` address.
 - **`llms.txt`.** `public/llms.txt` is a hand-written description of the
@@ -368,7 +369,7 @@ space's purge webhook.
 | Command                 | What it does                                                                                   |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `npm run dev`           | Development server, in the Workers runtime                                                     |
-| `npm run build`         | Type-check, then build to `dist/`                                                              |
+| `npm run build`         | Type-check, then build to `.cloudflare/output/`                                                |
 | `npm run preview`       | Serve the build locally, in the Workers runtime                                                |
 | `npm test`              | Unit tests                                                                                     |
 | `npm run check`         | Type-check only                                                                                |
@@ -507,7 +508,8 @@ branch previews and `/preview/*` never carry it.
 ### Secrets
 
 Secrets are read from the environment and never committed. In production they
-are Worker secrets (`npx wrangler secret put <NAME>`).
+are Worker secrets, set in the Worker's Settings, Variables & Secrets, or with
+`npx cf workers secrets update <NAME>`.
 
 Cloudflare keeps runtime variables, which the Worker reads, separate from
 build variables, which the build reads. The five `CONTENTFUL_*` values are
@@ -518,12 +520,12 @@ Branch previews read runtime secrets from Previews Base. Each branch preview
 takes its own copy when it is first created, so fixing Previews Base later does
 not repair an existing preview.
 
-`workers_dev` and `preview_urls` are set in `wrangler.jsonc` on purpose,
+`workersDev` and `previewUrls` are set in `cloudflare.config.ts` on purpose,
 because saving settings in the dashboard can otherwise switch them off. The
 `workers.dev` copy of the site is off, since beuseful.net serves it. Branch
 preview addresses stay on.
 
-Every secret named in `wrangler.jsonc` must exist before a deploy, or the
+Every secret named in `cloudflare.config.ts` must exist before a deploy, or the
 deploy is refused. That includes `CONTENTFUL_WEBHOOK_SECRET`, whether or not
 `ROUTE_CACHE` is on.
 

@@ -5,7 +5,7 @@
 //   npm run measure:bloat
 //   npm run measure:bloat -- --self-test
 //
-// What ships to readers, if dist/ holds a build; then dependencies, CLAUDE.md
+// What ships to readers, if a build is present; then dependencies, CLAUDE.md
 // entries past a few lines, comments past two lines, comments that repeat the
 // documentation or narrate the past. The self test runs first, every time:
 // the repetition figures count for nothing until the detector is seen to
@@ -109,13 +109,13 @@ selfTest(docs);
 if (process.argv.includes("--self-test")) process.exit(0);
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;
-const assets = join(ROOT, "dist/client/_astro");
+// Where the Cloudflare adapter writes the files the static host serves.
+const CLIENT = ".cloudflare/output/v1/workers/default/assets";
+const assets = join(ROOT, CLIENT, "_astro");
 if (existsSync(assets)) {
-  console.log("SHIPPED TO READERS (dist/, gzipped)");
+  console.log("SHIPPED TO READERS (gzipped)");
   for (const ext of ["js", "css"]) {
-    const files = walk("dist/client/_astro", (name) =>
-      name.endsWith(`.${ext}`),
-    );
+    const files = walk(`${CLIENT}/_astro`, (name) => name.endsWith(`.${ext}`));
     const size = files.reduce(
       (sum, f) => sum + gzipSync(readFileSync(join(ROOT, f))).length,
       0,
@@ -124,7 +124,7 @@ if (existsSync(assets)) {
       `  ${ext.padEnd(4)} ${String(files.length).padStart(3)} files  ${kb(size)}`,
     );
   }
-  const pages = walk("dist/client", (name) => name.endsWith(".html"));
+  const pages = walk(CLIENT, (name) => name.endsWith(".html"));
   const inline = pages.map((f) =>
     [
       ...readFileSync(join(ROOT, f), "utf8").matchAll(
@@ -139,7 +139,7 @@ if (existsSync(assets)) {
   );
   console.log();
 } else {
-  console.log("SHIPPED TO READERS  no dist/, run npm run build first\n");
+  console.log("SHIPPED TO READERS  no build, run npm run build first\n");
 }
 
 const pkg = JSON.parse(read("package.json"));
