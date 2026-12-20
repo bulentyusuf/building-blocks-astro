@@ -131,6 +131,9 @@ const strand = currentStrand(
     <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
     <link rel="apple-touch-icon" href="/apple-icon.png" />
     <link rel="preconnect" href="https://images.ctfassets.net" />
+    {__BRAND_CRIMSON_CSS__ && (
+      <style is:inline set:html={__BRAND_CRIMSON_CSS__} />
+    )}
   </head>
   <body class="min-h-screen flex flex-col bg-brand-bg text-brand-dark">
     <a

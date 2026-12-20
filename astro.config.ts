@@ -8,6 +8,7 @@ import { loadEnv } from "vite";
 import { ogCards } from "./integrations/og-cards";
 import { routeCache, routeCacheOn } from "./integrations/route-cache";
 import { searchIndex } from "./integrations/search-index";
+import { brandCrimsonCss, fetchBrandCrimson } from "./src/lib/design-tokens";
 import {
   analyticsToken,
   indexingAllowed,
@@ -23,6 +24,10 @@ const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "");
 const allowIndexing = indexingAllowed(env.ALLOW_INDEXING);
 const analytics = analyticsToken(env.ANALYTICS_TOKEN, allowIndexing);
 const routeCacheEnabled = routeCacheOn(env.ROUTE_CACHE);
+// Experiment: fetched once here, so no request or Worker ever reads it.
+const brandCrimson = brandCrimsonCss(
+  await fetchBrandCrimson(env.CONTENTFUL_SPACE_ID, env.CONTENTFUL_ACCESS_TOKEN),
+);
 
 // Static files take their headers from `_headers`, which the middleware
 // cannot reach, so it is written from the same definitions at build.
@@ -155,6 +160,7 @@ export default defineConfig({
       __ALLOW_INDEXING__: JSON.stringify(allowIndexing),
       __ANALYTICS_TOKEN__: JSON.stringify(analytics),
       __ROUTE_CACHE__: JSON.stringify(routeCacheEnabled),
+      __BRAND_CRIMSON_CSS__: JSON.stringify(brandCrimson),
     },
   },
 });
