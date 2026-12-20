@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  AUTHORS_TAG,
   POSTS_TAG,
   indexPageTags,
   listingPageTags,
@@ -189,6 +190,41 @@ describe("a strand, tag or author page", () => {
   });
 });
 
+describe("every page's footer", () => {
+  const strand = { ...id("strand1"), name: "Films", slug: "films" };
+  const pages = {
+    post: postPageTags(post, [listPost(2)], footer),
+    home: listingPageTags([listPost(1)], footer),
+    archive: indexPageTags(footer),
+    strand: listingPageTags([listPost(1)], footer, strand),
+    author: listingPageTags([], footer, guest),
+    crowded: listingPageTags(
+      Array.from({ length: 2000 }, (_, i) => listPost(i)),
+      footer,
+      strand,
+    ),
+  };
+  const author = (entry: string) => ({
+    sys: { type: "Entry", id: entry, contentType: { sys: { id: "author" } } },
+    fields: {},
+  });
+
+  it("is purged by a newly published author, who it never showed", () => {
+    for (const [name, tags] of Object.entries(pages)) {
+      expect(purged(tags, author("author9")), name).toBe(true);
+    }
+  });
+
+  it("is left alone by an entry of another type with no other link to it", () => {
+    // Known-bad control: only an author reaches a footer it is not yet in.
+    const notAuthor = {
+      sys: { type: "Entry", id: "page9", contentType: { sys: { id: "page" } } },
+    };
+    expect(purged(pages.post, notAuthor)).toBe(false);
+    expect(purged(pages.strand, notAuthor)).toBe(false);
+  });
+});
+
 describe("the tag list", () => {
   it("names each thing once", () => {
     const tags = listingPageTags([listPost(1), listPost(2)], footer);
@@ -205,6 +241,7 @@ describe("the tag list", () => {
     const bare = { ...listPost(1), sys: undefined, coverImage: null };
     expect(listingPageTags([bare], [])).toEqual([
       POSTS_TAG,
+      AUTHORS_TAG,
       "strand1",
       "tag1",
       "author1",

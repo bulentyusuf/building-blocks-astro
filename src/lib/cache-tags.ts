@@ -7,10 +7,14 @@ import type { Author, Identified, ListPost, Post } from "./types";
 //   <id>     the page shows this entry or asset.
 //   in.<id>  the page lists the posts linking to this strand, tag or author.
 //   posts    the page lists posts whatever they link to.
+//   authors  the page's footer lists every author.
 // src/lib/purge.ts turns a change into the tags to purge.
 
 /** On home and the archive, and purged by every entry. */
 export const POSTS_TAG = "posts";
+
+/** On every page, through the footer, and purged by every author. */
+export const AUTHORS_TAG = "authors";
 
 export const listingTag = (id: string) => `in.${id}`;
 
@@ -27,6 +31,12 @@ function authorTags(author: Author | Omit<Author, "bio">): string[] {
   const bio = "bio" in author ? author.bio : undefined;
   return ids([author, author.picture, ...(bio?.links.assets.block ?? [])]);
 }
+
+/** The footer: every author, so a new one reaches pages that never showed it. */
+const footerTags = (footer: Author[]): string[] => [
+  AUTHORS_TAG,
+  ...footer.flatMap(authorTags),
+];
 
 /** Everything a card or a row shows of a post. */
 function cardTags(post: ListPost | Post): string[] {
@@ -57,7 +67,7 @@ export function postPageTags(
       ...ids(post.content.links.assets.block),
       ...ids(entries),
       ...ids(entries.map((e) => (e && "image" in e ? e.image : null))),
-      ...footer.flatMap(authorTags),
+      ...footerTags(footer),
     ],
     morePosts.flatMap(cardTags),
   );
@@ -66,7 +76,7 @@ export function postPageTags(
 /** The archive: every post as text, no cover or portrait,
  *  so the every-post tag and the footer cover all they show. */
 export function indexPageTags(footer: Author[]): string[] {
-  return [...new Set([POSTS_TAG, ...footer.flatMap(authorTags)])];
+  return [...new Set([POSTS_TAG, ...footerTags(footer)])];
 }
 
 /**
@@ -83,7 +93,7 @@ export function listingPageTags(
     [
       ...(id ? [listingTag(id)] : [POSTS_TAG]),
       ...(of && "picture" in of ? authorTags(of) : ids([of])),
-      ...footer.flatMap(authorTags),
+      ...footerTags(footer),
     ],
     posts.flatMap(cardTags),
   );
