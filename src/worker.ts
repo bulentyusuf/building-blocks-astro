@@ -2,8 +2,8 @@ import { handle } from "@astrojs/cloudflare/handler";
 import { PREVIEW_PATH } from "./lib/preview-session";
 import { cachedPageHeaders, onDemandHeaders } from "./lib/security-headers";
 
-// The Worker's entry, named by `main` in wrangler.jsonc. It wraps the
-// adapter's handler because the framework answers some requests before any
+// The Worker's entry, named by `entrypoint` in cloudflare.config.ts. It wraps
+// the adapter's handler because the framework answers some requests before any
 // middleware runs: the trailing-slash redirect, the cross-site POST refusal,
 // a malformed address. Headers set here reach those too.
 

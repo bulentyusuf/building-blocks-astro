@@ -9,3 +9,5 @@ dist
 .DS_Store
 .claude/settings.local.json
 worker-configuration.d.ts
+
+.cloudflare/
