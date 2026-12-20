@@ -19,7 +19,7 @@
     "import:seed": "npx --yes contentful-import@10.6.0 --content-file contentful/seed.json --environment-id master"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/cloudflare": "^14.4.11",
     "@contentful/live-preview": "^4.10.28",
     "@contentful/rich-text-html-renderer": "^17.2.3",
     "@contentful/rich-text-types": "^17.2.7",
@@ -29,7 +29,7 @@
     "@shikijs/themes": "^4.6.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.5.2",
     "shiki": "^4.6.0",
     "tailwindcss": "^4.3.5"
   },
