@@ -11,6 +11,8 @@ export type Strand = {
   cardShadow: string;
   /** The feature card's: 3px on mobile, 6px from md. */
   featureShadow: string;
+  /** The colour the page's dots warm to under a mouse. */
+  glow: string;
 };
 
 export const STRANDS: Strand[] = [
@@ -23,6 +25,7 @@ export const STRANDS: Strand[] = [
       "shadow-[3px_3px_0_var(--color-strand-blogging-shadow)] md:shadow-[4px_4px_0_var(--color-strand-blogging-shadow)]",
     featureShadow:
       "shadow-[3px_3px_0_var(--color-strand-blogging-shadow)] md:shadow-[6px_6px_0_var(--color-strand-blogging-shadow)]",
+    glow: "[--glow:var(--color-strand-blogging-shadow)]",
   },
   {
     slug: "films",
@@ -33,6 +36,7 @@ export const STRANDS: Strand[] = [
       "shadow-[3px_3px_0_var(--color-strand-films-shadow)] md:shadow-[4px_4px_0_var(--color-strand-films-shadow)]",
     featureShadow:
       "shadow-[3px_3px_0_var(--color-strand-films-shadow)] md:shadow-[6px_6px_0_var(--color-strand-films-shadow)]",
+    glow: "[--glow:var(--color-strand-films-shadow)]",
   },
   {
     slug: "games-and-gadgets",
@@ -43,6 +47,7 @@ export const STRANDS: Strand[] = [
       "shadow-[3px_3px_0_var(--color-strand-games-shadow)] md:shadow-[4px_4px_0_var(--color-strand-games-shadow)]",
     featureShadow:
       "shadow-[3px_3px_0_var(--color-strand-games-shadow)] md:shadow-[6px_6px_0_var(--color-strand-games-shadow)]",
+    glow: "[--glow:var(--color-strand-games-shadow)]",
   },
 ];
 

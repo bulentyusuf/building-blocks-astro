@@ -1,0 +1,65 @@
+---
+import { STRANDS } from "../lib/strands";
+
+// The graph-paper dots warm near a mouse, in the page's strand colour, or
+// crimson. The look and the media conditions are in global.css.
+interface Props {
+  strand?: string;
+}
+const { strand } = Astro.props;
+const colour = STRANDS.find((s) => s.slug === strand)?.glow;
+---
+
+<div data-dot-glow aria-hidden="true" class:list={["dot-glow", colour]}>
+  <div></div>
+</div>
+
+<script>
+  const glow = document.querySelector<HTMLElement>("[data-dot-glow]");
+  const allowed = window.matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+  if (glow) {
+    let x = 0;
+    let y = 0;
+    let inside = false;
+    let frame = 0;
+
+    // Dark while the mouse rests on words, or anywhere in a post's body.
+    const onText = (el: Element) =>
+      el.closest(".prose") !== null ||
+      [...el.childNodes].some(
+        (node) => node.nodeType === Node.TEXT_NODE && node.nodeValue?.trim(),
+      );
+
+    const draw = () => {
+      frame = 0;
+      const under = inside ? document.elementFromPoint(x, y) : null;
+      const lit = under !== null && !onText(under);
+      glow.toggleAttribute("data-lit", lit);
+      if (!lit) return;
+      glow.style.setProperty("--x", `${Math.round(x + window.scrollX)}px`);
+      glow.style.setProperty("--y", `${Math.round(y + window.scrollY)}px`);
+    };
+    const queue = () => {
+      if (allowed.matches && !frame) frame = requestAnimationFrame(draw);
+    };
+
+    document.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType !== "mouse") return;
+        ({ clientX: x, clientY: y } = event);
+        inside = true;
+        queue();
+      },
+      { passive: true },
+    );
+    // The page moves under a still mouse.
+    document.addEventListener("scroll", queue, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => {
+      inside = false;
+      queue();
+    });
+  }
+</script>
