@@ -155,6 +155,9 @@ can. No UI framework ships to the browser.
   keyline, the table tokens, the quiet edge (read) and the ink edge (pressed).
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
   box or picture you only read has none. The logo is the one link without.
+- **The dots light up under a mouse only**, never on touch or under reduced
+  motion, and never behind text. The grid size in `DotGlow.astro` twins
+  `global.css`.
 - **Corners come from three radius tokens by role**: `rounded-container`,
   `-content`, `-nested`. No literal radius on a box.
 - **One focus indicator, in `@layer base`.** The named exceptions are the
