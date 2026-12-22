@@ -25,6 +25,68 @@ const colour = STRANDS.find((s) => s.slug === strand)?.glow;
     let inside = false;
     let frame = 0;
 
+    // Twins the 22px grid and the 330px patch in global.css.
+    const CELL = 22;
+    const REACH = 165;
+    // How near a dot's centre may come to a line of text.
+    const CLEAR = 10;
+
+    // Every line of text, in page coordinates. Measured once, then again only
+    // when the page changes size or a font arrives.
+    let lines: DOMRect[] | undefined;
+    const measure = () => {
+      const found: DOMRect[] = [];
+      const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+      );
+      const range = document.createRange();
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.nodeValue?.trim()) continue;
+        if (node.parentElement?.closest(".sr-only")) continue;
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) {
+          found.push(
+            new DOMRect(
+              r.x + window.scrollX - CLEAR,
+              r.y + window.scrollY - CLEAR,
+              r.width + 2 * CLEAR,
+              r.height + 2 * CLEAR,
+            ),
+          );
+        }
+      }
+      return found;
+    };
+    const forget = () => (lines = undefined);
+    new ResizeObserver(forget).observe(document.body);
+    document.fonts.addEventListener("loadingdone", forget);
+
+    // The grid squares near the mouse whose dot is clear of any words.
+    const clearCells = (px: number, py: number) => {
+      const near = (lines ??= measure()).filter(
+        (r) =>
+          r.right > px - REACH &&
+          r.left < px + REACH &&
+          r.bottom > py - REACH &&
+          r.top < py + REACH,
+      );
+      const first = (at: number) => Math.floor((at - REACH) / CELL) * CELL;
+      let path = "M0 0";
+      for (let top = first(py); top < py + REACH; top += CELL) {
+        for (let left = first(px); left < px + REACH; left += CELL) {
+          const cx = left + CELL / 2;
+          const cy = top + CELL / 2;
+          const covered = near.some(
+            (r) => cx > r.left && cx < r.right && cy > r.top && cy < r.bottom,
+          );
+          if (!covered) path += `M${left} ${top}h${CELL}v${CELL}h-${CELL}z`;
+        }
+      }
+      return `path("${path}")`;
+    };
+
     // Dark while the mouse rests on words, or anywhere in a post's body.
     const onText = (el: Element) =>
       el.closest(".prose") !== null ||
@@ -38,8 +100,11 @@ const colour = STRANDS.find((s) => s.slug === strand)?.glow;
       const lit = under !== null && !onText(under);
       glow.toggleAttribute("data-lit", lit);
       if (!lit) return;
-      glow.style.setProperty("--x", `${Math.round(x + window.scrollX)}px`);
-      glow.style.setProperty("--y", `${Math.round(y + window.scrollY)}px`);
+      const px = Math.round(x + window.scrollX);
+      const py = Math.round(y + window.scrollY);
+      glow.style.setProperty("--x", `${px}px`);
+      glow.style.setProperty("--y", `${py}px`);
+      glow.style.clipPath = clearCells(px, py);
     };
     const queue = () => {
       if (allowed.matches && !frame) frame = requestAnimationFrame(draw);
