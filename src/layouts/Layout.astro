@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { Font } from "astro:assets";
 import BackToTop from "../components/BackToTop.astro";
+import DotGlow from "../components/DotGlow.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import LivePreview from "../components/LivePreview.astro";
@@ -133,13 +134,14 @@ const strand = currentStrand(
     <link rel="apple-touch-icon" href="/apple-icon.png" />
     <link rel="preconnect" href="https://images.ctfassets.net" />
   </head>
-  <body class="min-h-screen flex flex-col bg-brand-bg text-brand-dark">
+  <body class="relative min-h-screen flex flex-col bg-brand-bg text-brand-dark">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[100] focus:rounded-md focus:bg-brand-dark focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-brand-bg"
     >
       Skip to content
     </a>
+    <DotGlow strand={strand?.slug} />
     <Header strand={strand} />
     <!-- Focusable, for browsers that do not move focus on a fragment jump. -->
     <main id="main" tabindex="-1" class="grow">

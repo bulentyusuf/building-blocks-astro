@@ -133,6 +133,58 @@
   }
 }
 
+/* The dots near a mouse, warmed. One 330px patch of the same grid follows the
+   pointer, its background shifted back so its dots land on the page's own. The
+   outer box clips it, so it never widens the page. */
+@layer components {
+  .dot-glow {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+  .dot-glow[data-lit] {
+    opacity: 0.7;
+    transition-duration: 150ms;
+  }
+  @media (prefers-color-scheme: dark) {
+    .dot-glow[data-lit] {
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .dot-glow {
+      display: block;
+    }
+  }
+  .dot-glow > div,
+  .dot-glow > div::after {
+    --dot: 1.5px;
+    width: 330px;
+    height: 330px;
+    background: radial-gradient(
+        var(--glow, var(--color-strand-blogging-shadow)) var(--dot),
+        transparent var(--dot)
+      )
+      calc(165px - var(--x, 0px)) calc(165px - var(--y, 0px)) / 22px 22px;
+    mask-image: radial-gradient(closest-side, black, transparent);
+  }
+  .dot-glow > div {
+    translate: calc(var(--x, 0px) - 165px) calc(var(--y, 0px) - 165px);
+  }
+  /* Fatter dots at the centre only, so they swell like ink on paper. */
+  .dot-glow > div::after {
+    --dot: 2.5px;
+    content: "";
+    display: block;
+    mask-image: radial-gradient(closest-side, black, transparent 60%);
+  }
+}
+
 /* The default border colour is the divider hairline, not currentcolor. */
 @layer base {
   *,
