@@ -74,8 +74,13 @@
   --color-block: #18181b;
   /* The label inside the prompt block, on surface-dark. */
   --color-prompt-label: #f2c14e;
+  /* A callout: pale yellow in every strand, grey with a yellow label in dark
+     mode. No ink edge, which means pressable. */
+  --color-callout: #fff0b3;
+  --color-callout-label: #241b1d;
+  --color-callout-link: #241b1d;
   /* Inline code is coloured text with no box, AAA on the page and the panel. */
-  --color-code-ink: #1a5e33;
+  --color-code-ink: #17572f;
 
   /* Tables: edge and header rule at 28% of the crimson, row rules at 18%, the
      header fill at 12%. Dark swaps in neutral values, as crimson turns brown. */
@@ -118,6 +123,9 @@
     --color-surface-dark: #1f1f1f;
     --color-block: #2b2b30;
     --color-code-ink: #9fe0a8;
+    --color-callout: #2f2e33;
+    --color-callout-label: #ffe9a0;
+    --color-callout-link: #f594a4;
     --color-edge-quiet: #403f44;
     --color-dots: #2a292d;
     /* At least 3:1 on the page, so a shadow reads as a stamp, not a glow. */

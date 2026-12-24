@@ -160,7 +160,7 @@ function callout(entry: Callout): string {
     "aria-labelledby": labelId,
     lang: entry.lang,
     "data-pagefind-ignore": entry.hideFromSearch ? "" : undefined,
-  })} class="my-8 rounded-content border-2 border-outline bg-brand-bg px-5 py-5 text-[0.94em] sm:px-6 [&_p:first-of-type]:mt-0 [&_p:last-child]:mb-0"><span${attributes({ id: labelId })} class="mb-2 block font-display text-[1.06em] font-bold leading-snug text-brand-dark">${escapeHtml(entry.label)}</span>${body}</aside>`;
+  })} class="my-8 rounded-content bg-callout px-5 py-5 text-[0.94em] [--tw-prose-links:var(--color-callout-link)] sm:px-6 [&_p:first-of-type]:mt-0 [&_p:last-child]:mb-0"><span${attributes({ id: labelId })} class="mb-2 block font-display text-[1.06em] font-bold leading-snug text-callout-label">${escapeHtml(entry.label)}</span>${body}</aside>`;
 }
 
 function promptBlock(entry: PromptBlock, isCoverPrompt: boolean): string {
