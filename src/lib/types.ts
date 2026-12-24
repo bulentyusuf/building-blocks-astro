@@ -150,19 +150,6 @@ export interface PostCollectionResponse {
   };
 }
 
-export type CardPost = Pick<
-  Post,
-  "slug" | "title" | "date" | "excerpt" | "coverImage" | "tagsCollection"
->;
-
-export interface CardPostCollectionResponse {
-  data?: {
-    postCollection?: {
-      items: CardPost[];
-    };
-  };
-}
-
 // getAllPosts' shape: no `content`, and authors typed without `bio` so a
 // list-sourced post cannot silently render an empty bio.
 export type ListPost = Omit<Post, "content" | "authorsCollection"> & {

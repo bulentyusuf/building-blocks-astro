@@ -151,8 +151,8 @@ can. No UI framework ships to the browser.
 - **Dark mode follows the OS.** Only token values change, in one media query.
   No toggle, no class, no stored preference.
 - **`THEME_COLOR` and `THEME_COLOR_DARK` twin `--color-brand-bg`.** Change both.
-- **Border roles are not interchangeable**: the hairline (dividers), the cover
-  keyline, the table tokens, the quiet edge (read) and the ink edge (pressed).
+- **Border roles are not interchangeable**: the hairline (dividers), the table
+  tokens, the quiet edge (read) and the ink edge (pressed).
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
   box or picture you only read has none. The logo is the one link without.
 - **The dots light up under a mouse only**, never on touch or under reduced
