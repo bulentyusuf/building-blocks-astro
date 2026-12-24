@@ -49,6 +49,9 @@
   --color-strand-games-shadow: #1e3a8a;
   /* The raised surface of a card or chip. */
   --color-card: #ffffff;
+  /* The archive button: a gold shadow, and butter once pressed. */
+  --color-archive: #fff0b3;
+  --color-archive-shadow: #f2c14e;
   /* The quiet edge on things you read rather than press. Ink means pressable. */
   --color-edge-quiet: #c9b5a7;
   /* The graph-paper dots on the page, decoration only. */

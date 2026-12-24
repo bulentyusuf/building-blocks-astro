@@ -1,9 +1,9 @@
 ---
 import { STRANDS } from "../lib/strands";
 
-// The header's chips on every page. Links, not filters: home and a strand page
-// press their own chip as aria-current="page"; a post presses its strand as
-// "true", since the chip links away.
+// The header's chips on every page. Links, not filters: a strand page presses
+// its own chip as aria-current="page"; a post presses its strand as "true",
+// since the chip links away.
 interface Props {
   current: { slug: string; onPost: boolean } | null;
 }
@@ -19,26 +19,13 @@ const chip =
 const raised = "bg-card hover:translate-[4px] hover:shadow-none";
 const pressed = "translate-[4px]";
 const dot = "size-[18px] shrink-0 rounded-full border-2 border-brand-dark";
-const all = current?.slug === "all";
 ---
 
 <nav
   aria-label="Strands"
   data-strands
-  class="order-last -mx-4 flex w-[calc(100%+2rem)] items-center gap-2 -mt-1 -mb-0.5 overflow-x-auto px-4 pt-1 pb-2 md:order-none md:mx-0 md:my-0 md:w-auto md:flex-wrap md:gap-5 md:overflow-visible md:px-0 md:py-0 [scrollbar-width:none] data-more:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]"
+  class="order-last -mx-4 flex w-[calc(100%+2rem)] items-center gap-2 -mt-1 -mb-0.5 overflow-x-auto px-4 pt-1 pb-2 md:mx-0 md:my-0 md:gap-5 md:overflow-visible md:px-0 md:py-0 lg:order-none lg:ml-2 lg:w-auto [scrollbar-width:none] data-more:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]"
 >
-  <a
-    href="/"
-    aria-current={all ? mark : undefined}
-    class:list={[
-      chip,
-      all
-        ? `${pressed} bg-[color-mix(in_oklab,var(--color-brand-dark)_5%,var(--color-brand-bg))]`
-        : `${raised} shadow-[4px_4px_0_var(--color-brand-crimson)]`,
-    ]}
-  >
-    All
-  </a>
   {STRANDS.map((strand) => {
     const on = current?.slug === strand.slug;
     return (

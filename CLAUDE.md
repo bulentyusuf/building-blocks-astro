@@ -13,7 +13,7 @@ The stack is Astro, the Cloudflare adapter, Contentful's GraphQL API, Tailwind
 and Shiki. Before adding a dependency, say what it does that nothing present
 can. No UI framework ships to the browser.
 
-- **Prefer the platform.** The menus are `<details>`. Behaviour is native
+- **Prefer the platform.** The phone contents list is a `<details>`. Behaviour is native
   HTML, CSS or a small `<script>` in the component that owns it.
 - **Count the duplication before abstracting it.** An abstraction needing a
   branch per caller is just the callers, spelled worse.
