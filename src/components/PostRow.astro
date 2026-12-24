@@ -8,7 +8,7 @@ import { widont } from "../lib/typography";
 // One compact row: date, title, strand. The archive shows day and month under
 // its year heading; elsewhere there is no year heading, so the full date.
 // Three lanes from sm, a hairline between rows. Below sm the title comes first,
-// then the strand as a coloured dot before the date on one line.
+// then the strand and the date on one line, which wraps between the two.
 interface Props {
   post: ListPost;
   german: boolean;
@@ -22,7 +22,7 @@ const strand = showStrand ? strandFor(post.category) : undefined;
 
 <li
   class:list={[
-    "grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1.5 border-t border-hairline px-5 py-3.5 first:border-t-0 sm:gap-x-6 sm:px-7",
+    "flex flex-wrap items-baseline gap-x-3 gap-y-1.5 border-t border-hairline px-5 py-3.5 first:border-t-0 sm:grid sm:gap-x-6 sm:px-7",
     date === "dayMonth"
       ? "sm:grid-cols-[4rem_1fr_auto]"
       : "sm:grid-cols-[9.5rem_1fr_auto]",
@@ -43,7 +43,7 @@ const strand = showStrand ? strandFor(post.category) : undefined;
       )
     }
   </span>
-  <span class="order-1 col-span-full sm:order-2 sm:col-span-1">
+  <span class="order-1 w-full sm:order-2 sm:w-auto">
     <a
       href={`/posts/${post.slug}`}
       class="font-ui text-xl leading-snug font-bold pointer-coarse:relative pointer-coarse:py-3 transition-colors duration-200 hover:text-brand-crimson"
@@ -66,17 +66,21 @@ const strand = showStrand ? strandFor(post.category) : undefined;
     }
   </span>
   {strand && (
-    // The header chips' dot. Phones show it before the date and drop the
-    // link, so no undersized tap target. After the title in the source, so a
-    // screen reader hears it there.
+    // The header chips' dot and name. Phones show them before the date and
+    // drop the link, so no undersized tap target. After the title in the
+    // source, so a screen reader hears it there.
     <>
-      <span
-        class:list={[
-          "order-2 size-3 self-center rounded-full border-2 border-brand-dark sm:hidden",
-          strand.fill,
-        ]}
-      >
-        <span class="sr-only">in {strand.label}</span>
+      <span class="order-2 flex items-center gap-2 font-ui text-[0.9375rem] font-bold whitespace-nowrap sm:hidden">
+        <span
+          aria-hidden="true"
+          class:list={[
+            "size-3 shrink-0 rounded-full border-2 border-brand-dark",
+            strand.fill,
+          ]}
+        />
+        {/* Keeps the title from running into the strand. */}
+        <span class="sr-only">in </span>
+        {strand.label}
       </span>
       <a
         href={`/categories/${strand.slug}`}
