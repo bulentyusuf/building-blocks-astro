@@ -67,6 +67,8 @@
   /* Always dark, in both schemes. brand-dark is body ink and inverts, so
      anything that must stay dark points here. */
   --color-surface-dark: #241b1d;
+  /* A solid neutral block on the page: near-black, then grey in dark mode. */
+  --color-block: #18181b;
   /* The label inside the prompt block, on surface-dark. */
   --color-prompt-label: #f2c14e;
   /* Inline code is coloured text with no box, AAA on the page and the panel. */
@@ -111,6 +113,7 @@
     --color-card: #242327;
     /* The code theme's ground, so a code block's bar and body match. */
     --color-surface-dark: #1f1f1f;
+    --color-block: #2b2b30;
     --color-code-ink: #9fe0a8;
     --color-edge-quiet: #403f44;
     --color-dots: #2a292d;
@@ -182,6 +185,18 @@
     content: "";
     display: block;
     mask-image: radial-gradient(closest-side, black, transparent 60%);
+  }
+}
+
+/* Text, links, logo and focus ring inside a solid block. It is dark in both
+   schemes, so they take the dark scheme's values in both. */
+@layer components {
+  .on-block {
+    --color-brand-bg: #18181b;
+    --color-brand-dark: #ededee;
+    --color-brand-muted: #b3b3b8;
+    --color-brand-crimson: #f594a4;
+    color: var(--color-brand-dark);
   }
 }
 
