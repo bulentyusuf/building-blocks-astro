@@ -18,7 +18,7 @@ export const HOME_DESCRIPTION =
 export const SITE_AUTHOR = "Bulent Yusuf";
 
 export const SITE_FOOTER_BLURB =
-  "A blog about content, code, and collaborating with generative AI. Written in Munich and published from a headless CMS.";
+  "A blog about building things with AI, and about films, games and gadgets. Written in Munich.";
 
 export const SITE_REPO_URL =
   "https://github.com/bulentyusuf/building-blocks-astro";
