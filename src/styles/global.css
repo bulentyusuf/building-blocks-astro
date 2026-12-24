@@ -191,6 +191,18 @@
   }
 }
 
+/* Text, links, logo and focus ring inside a solid block. It is dark in both
+   schemes, so they take the dark scheme's values in both. */
+@layer components {
+  .on-block {
+    --color-brand-bg: #18181b;
+    --color-brand-dark: #ededee;
+    --color-brand-muted: #b3b3b8;
+    --color-brand-crimson: #f594a4;
+    color: var(--color-brand-dark);
+  }
+}
+
 /* The default border colour is the divider hairline, not currentcolor. */
 @layer base {
   *,

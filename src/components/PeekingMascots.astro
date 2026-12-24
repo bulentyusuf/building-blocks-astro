@@ -2,7 +2,7 @@
 import ContentfulImage from "./ContentfulImage.astro";
 import type { Author } from "../lib/types";
 
-// The writers' avatars, cropped by the footer's top rule. Decoration with a
+// The writers' avatars, cropped by the footer block's top edge. Decoration with a
 // purpose: each is the way to that writer's page. Clipped, not hidden, so a
 // Tab cannot scroll a head out of its peek. 24px to tap, not 44px.
 interface Props {
@@ -18,7 +18,7 @@ const OFFSETS = ["mt-2", "mt-0", "mt-[3px]"];
   <nav
     aria-label="Writers"
     data-peek
-    class="-mt-1 -ml-1 flex h-[calc(50px+0.25rem)] items-start gap-3 overflow-clip pt-3.5 pl-1 md:h-[calc(66px+0.25rem)] md:gap-[18px] md:pt-4"
+    class="-mt-1 flex h-[calc(50px+0.25rem)] items-start gap-3 overflow-clip pt-3.5 pl-5 md:h-[calc(66px+0.25rem)] md:gap-[18px] md:pt-4 md:pl-10"
   >
     {mascots.map((author, i) => (
       <a
