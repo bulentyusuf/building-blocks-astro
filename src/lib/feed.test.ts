@@ -48,7 +48,9 @@ describe("the feed", () => {
       '<guid isPermaLink="true">https://beuseful.net/posts/a</guid>',
     );
     expect(xml).toContain("<pubDate>Fri, 02 Jan 2026 10:00:00 GMT</pubDate>");
-    expect(xml).toContain('<?xml-stylesheet href="/feed.xsl"');
+    expect(xml).toContain(
+      '<?xml-stylesheet href="/feed.css" type="text/css"?>',
+    );
   });
 });
 

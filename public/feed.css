@@ -1,0 +1,105 @@
+/* The page a browser shows for /feed.xml. CSS cannot make a link of an XML
+   element, so each address is plain text that one click selects. */
+@namespace dc url("http://purl.org/dc/elements/1.1/");
+
+rss {
+  display: block;
+  max-width: 38em;
+  margin: 0 auto;
+  padding: 2em 1em 4em;
+  font:
+    1.125rem/1.6 Georgia,
+    serif;
+  color-scheme: light dark;
+  color: #241b1d;
+  background: #faf5f1;
+  overflow-wrap: anywhere;
+}
+
+/* XML has no viewport tag, so a phone lays this out 980px wide and shrinks it. */
+@media (max-device-width: 40rem) {
+  rss {
+    font-size: 2.75rem;
+  }
+}
+
+channel::before {
+  content: "This is an RSS feed. To subscribe, copy this page’s address into a feed reader.";
+  display: block;
+  margin-bottom: 2em;
+  padding: 1em 1.25em;
+  border-radius: 0.375rem;
+  color: #241b1d;
+  background: #fff0b3;
+}
+
+title {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+channel > title {
+  font-size: 2em;
+}
+
+/* The date and the authors share the last line. */
+item {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  margin-top: 1.75em;
+  padding-top: 1.75em;
+  border-top: 1px solid #c9b5a7;
+}
+
+item > title,
+item > link,
+item > description {
+  width: 100%;
+}
+
+item > link {
+  margin: 0.25em 0 0.5em;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8em;
+  user-select: all;
+}
+
+pubDate,
+dc|creator {
+  order: 1;
+  font-size: 0.85em;
+}
+
+dc|creator::before {
+  content: "· ";
+}
+
+item > link,
+pubDate,
+dc|creator {
+  color: #6b5a52;
+}
+
+channel > link,
+language,
+guid {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  rss {
+    color: #ededee;
+    background: #18181b;
+  }
+  item {
+    border-color: #403f44;
+  }
+  item > link,
+  pubDate,
+  dc|creator {
+    color: #b3b3b8;
+  }
+}
