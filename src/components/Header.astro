@@ -6,57 +6,31 @@ interface Props {
   strand: { slug: string; onPost: boolean } | null;
 }
 const { strand } = Astro.props;
-const onArchive = strand?.slug === "archive";
-
-const button =
-  "flex h-12 items-center justify-center rounded-xl border-[3px] border-outline transition-[translate,box-shadow] duration-150 motion-reduce:transition-none";
-const pressed = "translate-[3px] md:translate-[4px]";
-const raised =
-  "hover:translate-[3px] hover:shadow-none md:hover:translate-[4px]";
 ---
 
-<!-- One row from lg: logo, strand chips, archive, search. Narrower, the chips
-     drop to their own row, which scrolls sideways on a phone. -->
+<!-- One row from lg: logo, chips, search. Narrower, the chips drop to their own
+     row, which scrolls sideways on a phone. -->
 <header class="relative z-50 w-full">
-  <div class="max-w-frame mx-auto px-4 md:px-10 pt-6 pb-2 flex flex-wrap items-center gap-x-2 gap-y-4 md:gap-x-5">
+  <div class="max-w-frame mx-auto px-4 md:px-10 pt-6 pb-2 flex flex-wrap items-center gap-x-3 gap-y-4 lg:gap-x-7">
     <SiteWordmark />
     <StrandChips current={strand} />
-    <div class="ml-auto flex items-center gap-2 md:gap-3 lg:contents">
-      <a
-        href="/archive"
-        aria-current={onArchive ? "page" : undefined}
-        class:list={[
-          button,
-          "px-2.5 font-display text-[0.9375rem] font-[800] md:px-4 md:text-lg",
-          onArchive
-            ? `${pressed} bg-archive text-surface-dark`
-            : `${raised} bg-card shadow-[3px_3px_0_var(--color-archive-shadow)] md:shadow-[4px_4px_0_var(--color-archive-shadow)]`,
-        ]}
+    <a
+      href="/search"
+      aria-label="Search"
+      class="ml-auto flex size-12 items-center justify-center rounded-xl border-[3px] border-outline bg-card text-brand-dark shadow-[3px_3px_0_var(--color-brand-crimson)] transition-[translate,box-shadow] duration-150 hover:translate-[3px] hover:shadow-none motion-reduce:transition-none md:shadow-[4px_4px_0_var(--color-brand-crimson)] md:hover:translate-[4px]"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        class="h-5 w-5"
       >
-        Archive
-      </a>
-      <a
-        href="/search"
-        aria-label="Search"
-        class:list={[
-          button,
-          raised,
-          "w-12 bg-card text-brand-dark shadow-[3px_3px_0_var(--color-brand-crimson)] md:shadow-[4px_4px_0_var(--color-brand-crimson)] lg:ml-auto",
-        ]}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3"
-          stroke-linecap="round"
-          class="h-5 w-5"
-        >
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-4.3-4.3"></path>
-        </svg>
-      </a>
-    </div>
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-4.3-4.3"></path>
+      </svg>
+    </a>
   </div>
 </header>
