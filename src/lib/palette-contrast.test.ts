@@ -82,6 +82,15 @@ describe.each(SCHEMES)("in the %s scheme", (scheme) => {
     expect(on("--color-code-ink", "--color-card")).toBeGreaterThan(AAA);
   });
 
+  it("a callout's text, label and code clear AAA on its yellow or grey", () => {
+    for (const text of ["brand-dark", "callout-label", "code-ink"]) {
+      expect(on(`--color-${text}`, "--color-callout"), text).toBeGreaterThan(
+        AAA,
+      );
+    }
+    expect(on("--color-callout-link", "--color-callout")).toBeGreaterThan(4.5);
+  });
+
   it("the prompt label and white text clear AAA on the ink surface", () => {
     const ground = token("--color-surface-dark", scheme);
     expect(on("--color-prompt-label", "--color-surface-dark")).toBeGreaterThan(
