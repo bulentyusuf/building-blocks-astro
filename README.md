@@ -50,7 +50,7 @@ A recurring subject of the blog is the process of building and maintaining it. M
 **Finding things**
 
 - Site search that runs entirely in the visitor's browser, with no third-party service and no query leaving the page
-- A header of strand chips, one per category, that marks where the reader is. On phones they become one row that scrolls sideways, and the other links move into a menu
+- A header of strand chips, one per category, and an archive button, that marks where the reader is. On phones the chips become one row that scrolls sideways
 - A home page with the latest post as a feature card, five more as cards and a link to the archive. No pagination anywhere
 - Category, tag and author landing pages that show every post: the latest six as cards, the rest as compact rows. There is no index page for categories or authors, and those URLs redirect
 - A page for every tag two or more posts share, all listed on the search page. Tag pills on each post and on the feature card

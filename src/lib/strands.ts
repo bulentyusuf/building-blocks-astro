@@ -51,13 +51,13 @@ export const STRANDS: Strand[] = [
   },
 ];
 
-/** Which chip the header presses for a path. A strand page or home is the
- *  page itself; a post presses its strand, passed in, without being it. */
+/** Which button the header presses for a path. A strand page or the archive is
+ *  the page itself; a post presses its strand, passed in, without being it. */
 export function currentStrand(
   pathname: string,
   postStrand: string | undefined,
 ): { slug: string; onPost: boolean } | null {
-  if (pathname === "/") return { slug: "all", onPost: false };
+  if (pathname === "/archive") return { slug: "archive", onPost: false };
   const strand = /^\/categories\/([^/]+)$/.exec(pathname);
   if (strand) return { slug: strand[1], onPost: false };
   const post = /^(?:\/de)?\/posts\/[^/]+$/.test(pathname);
