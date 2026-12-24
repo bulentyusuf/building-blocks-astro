@@ -38,23 +38,23 @@ const title = `Archive | ${SITE_TITLE}`;
     {years.length === 0 ? (
       <p class="text-lg text-brand-muted">No posts yet.</p>
     ) : (
-      // One panel, each year a heading inside it.
-      <div class="overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
+      // Each year is a solid block, beside its list from lg.
+      <div class="space-y-10 lg:space-y-5">
         {years.map((year) => {
           const yearPosts = byYear.get(year)!;
           return (
-            <section class="border-t-2 border-edge-quiet first:border-t-0">
+            <section class="grid items-start gap-3 lg:grid-cols-[11rem_1fr] lg:gap-5">
               {/* The year is the page's spine; the count a muted label. */}
-              <h2 class="flex items-baseline gap-4 px-5 pt-6 pb-3 sm:px-7">
+              <h2 class="flex items-baseline gap-4 rounded-container bg-block px-5 py-5 text-on-strand sm:px-7 lg:block lg:px-6">
                 <span class="text-4xl leading-none font-[800] tracking-[-0.02em] tabular-nums md:text-5xl lg:text-[3.25rem]">
                   {year}
                 </span>
-                <span class="font-mono text-sm font-medium text-brand-muted">
+                <span class="font-mono text-sm font-medium lg:mt-3 lg:block">
                   <span aria-hidden="true">// </span>
                   {`${yearPosts.length} ${yearPosts.length === 1 ? "post" : "posts"}`}
                 </span>
               </h2>
-              <ul>
+              <ul class="overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
                 {yearPosts.map((post) => (
                   <PostRow
                     post={post}

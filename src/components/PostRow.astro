@@ -1,5 +1,4 @@
 ---
-import StrandPill from "./StrandPill.astro";
 import { GERMAN_LOCALE } from "../lib/constants";
 import { calendarYear, formatDayMonth, formatLongDate } from "../lib/date";
 import { strandFor } from "../lib/strands";
@@ -8,8 +7,8 @@ import { widont } from "../lib/typography";
 
 // One compact row: date, title, strand. The archive shows day and month under
 // its year heading; elsewhere there is no year heading, so the full date.
-// Three fixed lanes from sm. Below it the title comes first, then the strand
-// as a coloured dot before the date on one line.
+// Three lanes from sm, a hairline between rows. Below sm the title comes first,
+// then the strand as a coloured dot before the date on one line.
 interface Props {
   post: ListPost;
   german: boolean;
@@ -23,10 +22,12 @@ const strand = showStrand ? strandFor(post.category) : undefined;
 
 <li
   class:list={[
-    "grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1.5 px-5 py-3.5 even:bg-brand-bg sm:gap-x-6 sm:px-7",
+    "grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1.5 border-t border-hairline px-5 py-3.5 first:border-t-0 sm:gap-x-6 sm:px-7",
     date === "dayMonth"
-      ? "sm:grid-cols-[4.75rem_1fr_auto]"
+      ? "sm:grid-cols-[4rem_1fr_auto]"
       : "sm:grid-cols-[9.5rem_1fr_auto]",
+    // A fixed lane, so the dots line up down the list.
+    strand && "sm:*:last:w-37",
   ]}
 >
   <span class="order-3 font-ui text-[0.9375rem] font-semibold tabular-nums text-brand-muted sm:order-1">
@@ -65,25 +66,33 @@ const strand = showStrand ? strandFor(post.category) : undefined;
     }
   </span>
   {strand && (
-    // Phones: a dot, not a link, so no undersized tap target. After the
-    // title in the source, so a screen reader hears it there.
-    <span
-      class:list={[
-        "order-2 size-3 self-center rounded-full border-2 border-brand-dark sm:hidden",
-        strand.fill,
-      ]}
-    >
-      <span class="sr-only">in {strand.label}</span>
-    </span>
-  )}
-  {strand && (
-    <a
-      href={`/categories/${strand.slug}`}
-      class="tap-area order-3 hidden justify-self-end sm:block"
-    >
-      {/* Keeps the title from running into the strand. */}
-      <span class="sr-only">in </span>
-      <StrandPill strand={strand} />
-    </a>
+    // The header chips' dot. Phones show it before the date and drop the
+    // link, so no undersized tap target. After the title in the source, so a
+    // screen reader hears it there.
+    <>
+      <span
+        class:list={[
+          "order-2 size-3 self-center rounded-full border-2 border-brand-dark sm:hidden",
+          strand.fill,
+        ]}
+      >
+        <span class="sr-only">in {strand.label}</span>
+      </span>
+      <a
+        href={`/categories/${strand.slug}`}
+        class="tap-area order-3 hidden items-center gap-2 self-center font-ui text-[0.9375rem] font-bold whitespace-nowrap transition-colors duration-200 hover:text-brand-crimson sm:flex"
+      >
+        <span
+          aria-hidden="true"
+          class:list={[
+            "size-3.5 shrink-0 rounded-full border-2 border-brand-dark",
+            strand.fill,
+          ]}
+        />
+        {/* Keeps the title from running into the strand. */}
+        <span class="sr-only">in </span>
+        {strand.label}
+      </a>
+    </>
   )}
 </li>
