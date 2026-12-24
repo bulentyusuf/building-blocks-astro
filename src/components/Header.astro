@@ -18,16 +18,16 @@ const raised =
 <!-- One row from lg: logo, strand chips, archive, search. Narrower, the chips
      drop to their own row, which scrolls sideways on a phone. -->
 <header class="relative z-50 w-full">
-  <div class="max-w-frame mx-auto px-4 md:px-10 pt-6 pb-2 flex flex-wrap items-center gap-x-5 gap-y-4">
+  <div class="max-w-frame mx-auto px-4 md:px-10 pt-6 pb-2 flex flex-wrap items-center gap-x-2 gap-y-4 md:gap-x-5">
     <SiteWordmark />
     <StrandChips current={strand} />
-    <div class="ml-auto flex items-center gap-3 lg:contents">
+    <div class="ml-auto flex items-center gap-2 md:gap-3 lg:contents">
       <a
         href="/archive"
         aria-current={onArchive ? "page" : undefined}
         class:list={[
           button,
-          "px-3 font-display text-[0.9375rem] font-[800] md:px-4 md:text-lg",
+          "px-2.5 font-display text-[0.9375rem] font-[800] md:px-4 md:text-lg",
           onArchive
             ? `${pressed} bg-archive text-surface-dark`
             : `${raised} bg-card shadow-[3px_3px_0_var(--color-archive-shadow)] md:shadow-[4px_4px_0_var(--color-archive-shadow)]`,
