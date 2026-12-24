@@ -76,7 +76,7 @@ describe("the sitemap", () => {
       {
         slug: "about",
         sys: {
-          publishedAt: "2026-02-02T00:00:00.000Z",
+          publishedAt: "2026-02-02T10:20:30.000Z",
           firstPublishedAt: null,
         },
       },
