@@ -21,7 +21,9 @@ const page = await getPage(slug, preview);
 if (!page)
   throw new Error(`No ${preview ? "draft" : "published"} page for "${slug}".`);
 
-const lastUpdated = page.sys.publishedAt ?? page.sys.firstPublishedAt;
+// The day only, as the stamp shows it.
+const { publishedAt, firstPublishedAt } = page.sys;
+const lastUpdated = (publishedAt ?? firstPublishedAt)?.slice(0, 10);
 const title = `${page.title} | ${SITE_TITLE}`;
 ---
 

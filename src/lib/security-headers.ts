@@ -38,7 +38,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   // Severs window.opener both ways; nothing here talks to a window it opens.
   "Cross-Origin-Opener-Policy": "same-origin",
   "Permissions-Policy":
-    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   [CSP]: contentSecurityPolicy(),
 };
 

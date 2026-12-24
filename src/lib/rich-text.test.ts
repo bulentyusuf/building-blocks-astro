@@ -97,9 +97,9 @@ describe("headings", () => {
   });
 
   it("glues the last two words of a plain heading, and keeps a marked one marked", () => {
-    expect(
-      render(doc(h2(text("Zak McKracken and the Alien Mindbenders (1988)")))),
-    ).toContain(`Mindbenders${NBSP}(1988)`);
+    expect(render(doc(h2(text("Maniac Mansion (1987)"))))).toContain(
+      `Mansion${NBSP}(1987)`,
+    );
     expect(render(doc(h2(text("An italic heading here", "italic"))))).toContain(
       "<i>An italic heading here</i>",
     );

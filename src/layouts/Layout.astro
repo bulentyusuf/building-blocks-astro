@@ -75,11 +75,11 @@ const strand = currentStrand(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Latin only. The italic loads on demand: nothing above the fold is set
-         in it. -->
+    <!-- Latin only. The italic and the code weight load on demand: nothing
+         above the fold is set in them. -->
     <Font cssVariable="--font-bricolage" preload />
     <Font cssVariable="--font-literata" preload={[{ style: "normal" }]} />
-    <Font cssVariable="--font-plex-mono" preload />
+    <Font cssVariable="--font-plex-mono" preload={[{ weight: 500 }]} />
     <!-- Literal colours: a meta tag cannot read a custom property. -->
     <meta
       name="theme-color"

@@ -63,10 +63,6 @@
      edge are separate roles and do not use this. */
   --color-hairline: #e5e7eb;
 
-  /* The edge around a cover image. Literal values: color-mix() over a var()
-     is flattened behind an @supports with a light fallback. */
-  --color-cover-keyline: rgb(250 245 241 / 0.75);
-
   /* Always dark, in both schemes. brand-dark is body ink and inverts, so
      anything that must stay dark points here. */
   --color-surface-dark: #241b1d;
@@ -99,8 +95,6 @@
     var(--color-brand-crimson) 12%,
     transparent
   );
-
-  --spacing-section: 4rem;
 }
 
 /* Dark mode follows the OS: no toggle, no class, no stored preference, so
@@ -114,7 +108,6 @@
     /* Lifted so links clear AAA on the charcoal page and on a card. */
     --color-brand-crimson: #f594a4;
     --color-hairline: rgb(237 237 238 / 0.15);
-    --color-cover-keyline: rgb(237 237 238 / 0.18);
     --color-table-edge: rgb(237 237 238 / 0.18);
     --color-table-rule: rgb(237 237 238 / 0.1);
     --color-table-header: rgb(237 237 238 / 0.06);
