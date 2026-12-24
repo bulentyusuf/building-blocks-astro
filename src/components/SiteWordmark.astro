@@ -7,7 +7,10 @@ interface Props {
 }
 const { size = "header" } = Astro.props;
 const SIZES = {
-  header: "rounded-xl px-4 py-1.5 text-2xl",
+  // Shrinks with the screen, so the archive and search buttons fit beside it
+  // on a narrow phone or with large browser text.
+  header:
+    "rounded-xl px-3 py-1.5 text-[min(1.5rem,6.2vw)] leading-[1.33] md:px-4 md:text-2xl",
   footer: "rounded-lg px-3 py-1 text-xl",
 };
 ---
