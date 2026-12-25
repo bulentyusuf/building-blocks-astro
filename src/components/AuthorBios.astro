@@ -17,9 +17,7 @@ const authors = Astro.props.authors.filter((a) => a.bio);
     role="region"
     aria-label={authors.length > 1 ? "About the authors" : "About the author"}
   >
-    <p class="mb-4 font-mono text-sm font-medium text-brand-muted">
-      <span aria-hidden="true">// </span>written by
-    </p>
+    <p class="mb-4 font-ui text-base font-bold text-brand-muted">Written by</p>
     <div class="divide-y-2 divide-edge-quiet overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
       {authors.map((author) => (
         <div class="flex flex-col gap-5 px-5 py-6 sm:flex-row sm:px-7">

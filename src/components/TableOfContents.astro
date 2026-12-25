@@ -18,10 +18,8 @@ const { headings, lang, numbered = false } = Astro.props;
 {hasTableOfContents(headings) && (
   <>
     <details class="group overflow-hidden rounded-container border-[3px] border-outline bg-card xl:hidden">
-      <summary class="list-none flex min-h-12 items-center justify-between gap-3 cursor-pointer select-none px-5 py-3 font-mono text-sm font-medium text-brand-muted">
-        <span>
-          <span aria-hidden="true">// </span>on this page
-        </span>
+      <summary class="list-none flex min-h-12 items-center justify-between gap-3 cursor-pointer select-none px-5 py-3 font-ui text-base font-bold text-brand-muted">
+        On this page
         <svg
           class="h-4 w-4 text-brand-muted motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
           xmlns="http://www.w3.org/2000/svg"

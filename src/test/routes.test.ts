@@ -65,11 +65,10 @@ async function audit(): Promise<Report> {
     seen.set(key, (seen.get(key) ?? 0) + 1);
   }
 
-  // Mono is for // labels and machine text only.
+  // Mono is for machine text only: code, prompts and a code block's bar.
   const strayMono = [...document.querySelectorAll(".font-mono")]
-    .filter((el) => visible(el) && !el.closest("pre, code, figure"))
-    .map((el) => (el.textContent ?? "").trim())
-    .filter((text) => !text.startsWith("//") && !/^cop(y|ied)/i.test(text));
+    .filter((el) => visible(el) && !el.closest("pre, code, [data-copy-root]"))
+    .map((el) => (el.textContent ?? "").trim());
 
   const root = document.documentElement;
   return {
@@ -200,7 +199,7 @@ describe.each(Object.keys(ROUTES))("%s", (file) => {
     if (rows) expect(duplicates.some((d) => ROW_STRAND.test(d))).toBe(true);
   });
 
-  it("sets nothing in mono but // labels and code", () => {
+  it("sets nothing in mono but code", () => {
     expect(at("desktop").strayMono).toEqual([]);
   });
 
