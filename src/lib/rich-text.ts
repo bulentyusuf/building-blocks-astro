@@ -144,7 +144,7 @@ function codeBlock(
 
   // An ink block with a bar, flat. A grey edge in dark mode keeps it off the
   // page.
-  return `<div data-copy-root class="not-prose my-8 overflow-hidden rounded-content bg-surface-dark dark:border-2 dark:border-brand-muted"><div class="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-2 pointer-coarse:py-2.5 font-mono text-xs font-medium text-white/75"><span><span aria-hidden="true">// </span>${escapeHtml(tag)}</span>${copyButton("code")}</div>${body}</div>`;
+  return `<div data-copy-root class="not-prose my-8 overflow-hidden rounded-content bg-surface-dark dark:border-2 dark:border-brand-muted"><div class="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-2 pointer-coarse:py-2.5 font-mono text-xs text-white/75"><span><span aria-hidden="true">// </span>${escapeHtml(tag)}</span>${copyButton("code")}</div>${body}</div>`;
 }
 
 function callout(entry: Callout): string {

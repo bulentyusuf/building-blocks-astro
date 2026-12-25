@@ -109,11 +109,6 @@ export default defineConfig({
             weight: 400,
             style: "normal",
           },
-          {
-            src: [`${plexMono}-500-normal.woff2`],
-            weight: 500,
-            style: "normal",
-          },
         ],
       },
     },
