@@ -78,8 +78,7 @@ const RESULT_TEMPLATE = `
           </p>
         </noscript>
         <p data-search-failed hidden class="text-brand-muted">
-          Search is unavailable. The index is generated at build time, so it
-          does not exist until a build has run.
+          Search isn't working right now. Try a tag or the archive instead.
         </p>
         <div class="pagefind-scope">
           <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
@@ -205,7 +204,7 @@ const RESULT_TEMPLATE = `
     --pf-border-radius: 0.6875rem;
     --pf-input-height: 3.625rem;
     --pf-input-font-size: 1.375rem;
-    --pf-summary-font-size: 0.875rem;
+    --pf-summary-font-size: 1rem;
     --pf-outline-focus: var(--color-brand-crimson);
   }
 
@@ -248,19 +247,13 @@ const RESULT_TEMPLATE = `
     background-color: var(--color-brand-bg);
   }
 
-  /* The summary as a // label, the slashes kept out of its accessible name. */
+  /* The summary as a section label. */
   .pagefind-scope pagefind-summary {
     display: none;
-    gap: 1ch;
-    font-family: var(--font-mono);
-    font-weight: 500;
+    --pf-font: var(--font-ui), sans-serif;
+    font-weight: 700;
     margin-top: 2rem;
     padding-bottom: 0.75rem;
-  }
-  .pagefind-scope pagefind-summary::before {
-    content: "//" / "";
-    font-size: var(--pf-summary-font-size);
-    color: var(--color-brand-muted);
   }
   /* Shown once a query is typed, so it never flashes before the input loads.
      Toggled from the preceding input: a descendant :has does not invalidate
