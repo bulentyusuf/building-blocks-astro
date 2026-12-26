@@ -20,9 +20,10 @@
     "Liberation Mono", monospace;
   --default-font-family: var(--font-body);
 
-  /* Corner radius by role. Controls keep rounded-xl, pills and portraits
-     rounded-full. */
-  --radius-container: 1.25rem;
+  /* Corner radius by role. Controls take rounded-xl, set to match
+     the container, and dots and portraits rounded-full. */
+  --radius-container: 0.5rem;
+  --radius-xl: 0.5rem;
   --radius-content: 0.375rem;
   --radius-nested: 0.25rem;
 
