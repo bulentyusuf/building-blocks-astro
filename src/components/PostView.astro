@@ -156,11 +156,11 @@ const indexed = german
   <script type="application/ld+json" set:html={jsonLdHtml(jsonLd)} />
   <article {...indexed} class="mt-8 md:mt-11">
     {post.coverImage && (
-      // A picture frame on the page: ink, never a shadow. 3:2 on phones,
-      // 16:9 from md.
+      // A picture frame on the page: ink, never a shadow. 3:2 on phones, edge
+      // to edge over one ink line, and 16:9 from md.
       <div
         {...field("coverImage", false)}
-        class="relative overflow-hidden rounded-container border-[3px] border-outline"
+        class="relative -mx-4 overflow-hidden border-b-[3px] border-outline md:mx-0 md:rounded-container md:border-[3px]"
       >
         <div class="relative overflow-hidden bg-brand-dark/5 aspect-3/2 md:aspect-video">
           <ContentfulImage
@@ -168,7 +168,7 @@ const indexed = german
             alt={coverAltText(post.coverImage)}
             fill
             priority
-            sizes="(width < 48rem) calc(100vw - 2rem - 6px), (width < 75rem) calc(100vw - 5rem - 6px), calc(70rem - 6px)"
+            sizes="(width < 48rem) 100vw, (width < 75rem) calc(100vw - 5rem - 6px), calc(70rem - 6px)"
             class="object-cover"
           />
         </div>
@@ -179,7 +179,7 @@ const indexed = german
             href="#cover-prompt"
             aria-label="Prompt for this cover image"
             data-pagefind-ignore
-            class="absolute top-3 right-3 flex size-11 items-center justify-center rounded-xl border-[3px] border-outline bg-card text-brand-dark shadow-[3px_3px_0_var(--color-brand-crimson)] transition-[translate,box-shadow] duration-150 hover:translate-[3px] hover:shadow-none motion-reduce:transition-none md:top-4 md:right-4 md:shadow-[4px_4px_0_var(--color-brand-crimson)] md:hover:translate-[4px]"
+            class="absolute top-3 right-4 flex size-11 items-center justify-center rounded-xl border-[3px] border-outline bg-card text-brand-dark shadow-[3px_3px_0_var(--color-brand-crimson)] transition-[translate,box-shadow] duration-150 hover:translate-[3px] hover:shadow-none motion-reduce:transition-none md:top-4 md:shadow-[4px_4px_0_var(--color-brand-crimson)] md:hover:translate-[4px]"
           >
             <svg
               width="20"
@@ -199,13 +199,13 @@ const indexed = german
         )}
       </div>
     )}
-    <div class="mt-8 flex flex-col gap-6 md:mt-16 md:gap-10 xl:grid xl:grid-cols-[minmax(15rem,1fr)_minmax(0,49.25rem)] xl:gap-12">
+    <div class="flex flex-col md:mt-16 md:gap-10 xl:grid xl:grid-cols-[minmax(15rem,1fr)_minmax(0,49.25rem)] xl:gap-12">
       <!-- Stretches the row so the sticky wrapper has room, and keeps the
            column on xl when there is no contents list. -->
       <aside
         data-pagefind-ignore
         class:list={[
-          "mx-auto w-full max-w-[49.25rem] xl:mx-0 xl:max-w-none",
+          "-mx-4 md:mx-auto md:w-full md:max-w-[49.25rem] xl:mx-0 xl:max-w-none",
           !hasToc && "hidden xl:block",
         ]}
       >

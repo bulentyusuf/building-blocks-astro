@@ -17,24 +17,28 @@ const { headings, lang, numbered = false } = Astro.props;
 
 {hasTableOfContents(headings) && (
   <>
-    <details class="group overflow-hidden rounded-container border-[3px] border-outline bg-card xl:hidden">
-      <summary class="list-none flex min-h-12 items-center justify-between gap-3 cursor-pointer select-none px-5 py-3 font-ui text-base font-bold text-brand-muted">
+    {/* On phones a strip between the cover and the text, its arrow a button
+        like the cover's brush, pressed while open. A box from md. */}
+    <details class="group bg-brand-bg md:overflow-hidden md:rounded-container md:border-[3px] md:border-outline md:bg-card xl:hidden">
+      <summary class="list-none flex min-h-12 items-center justify-between gap-3 cursor-pointer select-none px-4 py-3 font-ui text-[1.375rem] leading-tight font-[800] max-md:-outline-offset-2 md:px-5 md:text-base md:leading-normal md:font-bold md:text-brand-muted">
         On this page
-        <svg
-          class="h-4 w-4 text-brand-muted motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
-            clip-rule="evenodd"
-          />
-        </svg>
+        <span class="flex shrink-0 items-center justify-center transition-[translate,box-shadow] duration-150 motion-reduce:transition-none max-md:size-11 max-md:rounded-xl max-md:border-[3px] max-md:border-outline max-md:bg-card max-md:shadow-[3px_3px_0_var(--color-brand-crimson)] max-md:group-open:translate-[3px] max-md:group-open:shadow-none">
+          <svg
+            class="size-6 stroke-current md:size-4 md:stroke-none motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </span>
       </summary>
-      <div class="px-5 pb-2">
+      <div class="px-4 pb-3 md:px-5 md:pb-2">
         <TocNav headings={headings} lang={lang} numbered={numbered} />
       </div>
     </details>
