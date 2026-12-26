@@ -3,7 +3,7 @@
 export type Strand = {
   slug: string;
   label: string;
-  /** Pill and pressed-chip fill. Cream text sits on it in both schemes. */
+  /** Dot and pressed-chip fill. Cream text sits on it in both schemes. */
   fill: string;
   /** The hard shadow under a card or chip, lifted in dark mode. */
   shadow: string;

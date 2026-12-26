@@ -163,6 +163,8 @@ can. No UI framework ships to the browser.
   `global.css`.
 - **Corners come from three radius tokens by role**: `rounded-container`,
   `-content`, `-nested`. No literal radius on a box.
+- **A post's strand is a dot and its name**, on cards, rows and search
+  results. There is no strand pill.
 - **One focus indicator, in `@layer base`.** The named exceptions are the
   controls floating over mixed grounds.
 - **One scroll offset, `scroll-padding-top` on `html`.** Never `scroll-mt-*`.
