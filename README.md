@@ -310,10 +310,9 @@ you deploy.
   `icon-192.png` and `icon-512.png`. Keep the file names or update
   `src/layouts/Layout.astro`, `src/components/PostView.astro` and
   `src/pages/manifest.webmanifest.ts`.
-- **Illustrations.** The search page's emblem, `public/search-emblem.svg`, and
-  the not-found page's gremlin, `public/404-gremlin.webp`, with its caption
-  and alt text in `src/pages/404.astro`, are made for the original site.
-  Replace or remove them.
+- **Illustration.** The not-found page's gremlin, `public/404-gremlin.webp`,
+  with its caption and alt text in `src/pages/404.astro`, is made for the
+  original site. Replace or remove it.
 - **Language and dates.** The site is written in British English. Set
   `DEFAULT_LOCALE` in `src/lib/constants.ts` to your own, for example
   `"en-US"`, and the page language, the Open Graph locale, the date format

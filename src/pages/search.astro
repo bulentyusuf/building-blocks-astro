@@ -88,20 +88,6 @@ const RESULT_TEMPLATE = `
           <pagefind-summary></pagefind-summary>
           <pagefind-results set:html={RESULT_TEMPLATE} />
         </div>
-        <!-- Hides on the first keystroke: the rule needs it to be the next
-             sibling of .pagefind-scope. Smaller on phones, so the tag panel
-             shows above the fold. -->
-        <div class="search-empty">
-          <figure class="mx-auto mt-6 max-w-[9rem] p-4 sm:mt-10 sm:max-w-[16rem] sm:p-8">
-            <img
-              src="/search-emblem.svg"
-              alt=""
-              width="1735"
-              height="1867"
-              class="h-auto w-full"
-            />
-          </figure>
-        </div>
       </section>
       <!-- Sticky from lg, scrolling on its own if taller than the window. The
            top padding keeps the tape inside the scroll box, and the matching
@@ -262,11 +248,5 @@ const RESULT_TEMPLATE = `
     pagefind-input:has(input:not(:placeholder-shown))
     ~ pagefind-summary {
     display: flex;
-  }
-
-  /* The emblem shows only while the input is empty, so the placeholder must
-     stay non-empty. */
-  .pagefind-scope:has(input:not(:placeholder-shown)) + .search-empty {
-    display: none;
   }
 </style>
