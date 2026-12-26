@@ -3,7 +3,8 @@
 // while hidden. A two-tone ring: a fixed control floats over grounds no single
 // colour clears.
 //
-// At the foot of the page it sits 0.75rem inside the footer block's corner.
+// At the foot of the page it sits inside the footer block's corner, and on
+// phones on the text margin, level with the copyright line.
 // From xl the margin holds it, 1rem off the 70rem frame and level with the
 // block, so it covers nothing.
 ---
@@ -13,7 +14,7 @@
   data-back-to-top
   aria-label="Back to top"
   inert
-  class="fixed right-7 bottom-7 z-50 md:right-13 md:bottom-13 xl:right-[calc((100%-70rem)/2-4rem)] xl:bottom-10 flex size-12 items-center justify-center rounded-xl border-[3px] border-outline bg-brand-bg text-brand-dark shadow-[4px_4px_0_var(--color-brand-crimson)] transition-[opacity,translate,box-shadow] duration-150 hover:translate-[4px] hover:shadow-none motion-reduce:transition-none focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg inert:pointer-events-none inert:opacity-0"
+  class="fixed right-4 bottom-4 z-50 md:right-13 md:bottom-13 xl:right-[calc((100%-70rem)/2-4rem)] xl:bottom-10 flex size-12 items-center justify-center rounded-xl border-[3px] border-outline bg-brand-bg text-brand-dark shadow-[4px_4px_0_var(--color-brand-crimson)] transition-[opacity,translate,box-shadow] duration-150 hover:translate-[4px] hover:shadow-none motion-reduce:transition-none focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg inert:pointer-events-none inert:opacity-0"
 >
   <svg
     width="18"
