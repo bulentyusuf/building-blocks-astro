@@ -37,11 +37,13 @@ const cardAcross = (i: number) =>
 {latest && (
   <section class="mt-4">
     <Label>Latest post</Label>
-    <FeatureCard
-      post={latest}
-      tags={postTags(latest).filter((t) => visibleTags.has(t.slug))}
-      showStrand={showStrand}
-    />
+    <div class="-mx-4 md:mx-0">
+      <FeatureCard
+        post={latest}
+        tags={postTags(latest).filter((t) => visibleTags.has(t.slug))}
+        showStrand={showStrand}
+      />
+    </div>
   </section>
 )}
 {previous.length > 0 && (
@@ -50,10 +52,10 @@ const cardAcross = (i: number) =>
     <ul
       class={
         five
-          ? "grid gap-8 md:grid-cols-2 md:gap-9 xl:grid-cols-6"
+          ? "-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9 xl:grid-cols-6"
           : across === 3
-            ? "grid gap-8 md:grid-cols-2 md:gap-9 xl:grid-cols-3"
-            : "grid gap-8 md:grid-cols-2 md:gap-9"
+            ? "-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9 xl:grid-cols-3"
+            : "-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9"
       }
     >
       {previous.map((post, i) => (

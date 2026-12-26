@@ -24,7 +24,7 @@ const strand = strandFor(post.category) ?? STRANDS[0];
      else clickable sits above it with `relative z-10`. -->
 <article
   class:list={[
-    "relative border-[3px] border-outline bg-card transition-[translate,box-shadow] duration-150 hover:shadow-none motion-reduce:transition-none grid gap-6 overflow-hidden rounded-container hover:translate-[3px] md:gap-8 xl:grid-cols-12 xl:gap-0 md:hover:translate-[6px]",
+    "relative border-b-[3px] border-outline bg-card md:border-[3px] transition-[translate,box-shadow] duration-150 md:hover:shadow-none motion-reduce:transition-none grid gap-6 overflow-hidden md:rounded-container md:gap-8 xl:grid-cols-12 xl:gap-0 md:hover:translate-[6px]",
     strand.featureShadow,
   ]}
 >
@@ -33,7 +33,7 @@ const strand = strandFor(post.category) ?? STRANDS[0];
   <CardCover
     post={post}
     priority
-    sizes="(width < 48rem) calc(100vw - 2rem - 6px), (width < 75rem) calc(100vw - 5rem - 6px), (width < 80rem) calc(70rem - 6px), calc(35rem - 3px)"
+    sizes="(width < 48rem) 100vw, (width < 75rem) calc(100vw - 5rem - 6px), (width < 80rem) calc(70rem - 6px), calc(35rem - 3px)"
     class="aspect-3/2 xl:col-span-6"
   />
   <div class="flex flex-col gap-4 px-4 pb-5 md:px-6 md:pb-7 xl:col-span-6 xl:self-center xl:px-8 xl:py-4">
