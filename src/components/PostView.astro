@@ -262,7 +262,7 @@ const indexed = german
   {morePosts.length > 0 && (
     <section class="mt-20">
       <Label>More like this</Label>
-      <ul class="-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9">
+      <ul class="-mx-4 grid max-md:divide-y max-md:divide-hairline max-md:border-y-2 max-md:border-edge-quiet md:mx-0 md:grid-cols-2 md:gap-9">
         {morePosts.map((card) => (
           <li class="flex">
             <PostCard post={card} showStrand across={2} />

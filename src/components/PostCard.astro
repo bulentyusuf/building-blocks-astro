@@ -6,6 +6,8 @@ import { STRANDS, strandFor } from "../lib/strands";
 import type { ListPost } from "../lib/types";
 import { widont } from "../lib/typography";
 
+// On phones it is a slim row: cover, strand, title and date, no intro. The list
+// around it draws the rules between rows.
 interface Props {
   post: ListPost;
   showStrand: boolean;
@@ -18,10 +20,11 @@ const strand = strandFor(post.category) ?? STRANDS[0];
 const closing = across === "closing";
 // Each claim keeps rem spacing and the px borders apart, so it stays exact
 // at any font size. The frame is 70rem inside its padding, gaps 2.25rem.
-const twoAcross = `(width < 48rem) 100vw, (width < 75rem) calc(50vw - 3.625rem - 6px), `;
+// A phone row crops its cover by height, so it is drawn wider than it shows.
+const twoAcross = `(width < 48rem) 15rem, (width < 75rem) calc(50vw - 3.625rem - 6px), `;
 // Below xl the closing card's cover fills the card's height, which follows
 // its text, so it is drawn wider than its column: claim the whole row.
-const closingRow = `(width < 48rem) 100vw, (width < 75rem) calc(100vw - 5rem - 6px), (width < 80rem) calc(70rem - 6px), `;
+const closingRow = `(width < 48rem) 15rem, (width < 75rem) calc(100vw - 5rem - 6px), (width < 80rem) calc(70rem - 6px), `;
 const sizes =
   across === 2
     ? `${twoAcross}calc(33.875rem - 6px)`
@@ -33,37 +36,37 @@ const sizes =
 <!-- Whole class strings throughout, so Tailwind sees each one. -->
 <article
   class:list={[
-    "relative border-b-[3px] border-outline bg-card md:border-[3px] transition-[translate,box-shadow] duration-150 md:hover:shadow-none motion-reduce:transition-none md:hover:translate-[4px]",
+    "relative grid w-full grid-cols-[min(7rem,33vw)_minmax(0,1fr)] overflow-hidden border-outline bg-card md:rounded-container md:border-[3px] transition-[translate,box-shadow] duration-150 md:hover:shadow-none motion-reduce:transition-none md:hover:translate-[4px]",
     closing
-      ? "flex w-full flex-col gap-4 overflow-hidden md:rounded-container pb-5 md:max-xl:grid md:max-xl:grid-cols-2 md:max-xl:gap-x-9 md:max-xl:pb-0"
-      : "flex w-full flex-col gap-4 overflow-hidden md:rounded-container pb-5",
+      ? "md:max-xl:grid-cols-2 md:max-xl:gap-x-9 xl:flex xl:flex-col xl:gap-4 xl:pb-5"
+      : "md:flex md:flex-col md:gap-4 md:pb-5",
     strand.cardShadow,
   ]}
 >
-  <!-- One column to md, then two, then `across` from xl. -->
+  <!-- A row to md, then two across, then `across` from xl. -->
   <!-- Below xl the closing cover fills the card's height, never under 3:2. -->
   <CardCover
     post={post}
     sizes={sizes}
     class={
       closing
-        ? "aspect-3/2 md:max-xl:aspect-auto md:max-xl:self-stretch md:max-xl:before:block md:max-xl:before:pt-[66.6667%] md:max-xl:before:content-['']"
-        : "aspect-3/2"
+        ? "max-md:min-h-[min(7rem,33vw)] xl:aspect-3/2 md:max-xl:self-stretch md:max-xl:before:block md:max-xl:before:pt-[66.6667%] md:max-xl:before:content-['']"
+        : "max-md:min-h-[min(7rem,33vw)] md:aspect-3/2"
     }
   />
   <div
     class={
       closing
-        ? "flex flex-col gap-3.5 px-4 md:px-4.5 md:max-xl:self-center md:max-xl:py-5 md:max-xl:pl-0"
-        : "flex flex-col gap-3.5 px-4 md:px-4.5"
+        ? "flex flex-col max-md:justify-center max-md:gap-1.5 max-md:py-3 max-md:pr-4 max-md:pl-3.5 max-md:only:col-span-2 md:gap-3.5 md:px-4.5 md:max-xl:self-center md:max-xl:py-5 md:max-xl:pl-0"
+        : "flex flex-col max-md:justify-center max-md:gap-1.5 max-md:py-3 max-md:pr-4 max-md:pl-3.5 max-md:only:col-span-2 md:gap-3.5 md:px-4.5"
     }
   >
     {showStrand && <CardStrand post={post} class="text-sm" />}
     <h3
       class={
         across !== 2
-          ? "text-2xl font-[800] leading-[1.05] text-balance md:text-[1.875rem] xl:text-2xl"
-          : "text-2xl font-[800] leading-[1.05] text-balance md:text-[1.875rem]"
+          ? "text-lg font-[800] leading-[1.12] text-pretty md:text-[1.875rem] md:leading-[1.05] md:text-balance xl:text-2xl"
+          : "text-lg font-[800] leading-[1.12] text-pretty md:text-[1.875rem] md:leading-[1.05] md:text-balance"
       }
     >
       <a
@@ -73,9 +76,9 @@ const sizes =
         {widont(post.title)}
       </a>
     </h3>
-    <p class="text-base leading-relaxed text-pretty md:text-[1.0625rem]">
+    <p class="text-[1.0625rem] leading-relaxed text-pretty max-md:hidden">
       {widont(post.excerpt)}
     </p>
-    <CardByline post={post} />
+    <CardByline post={post} dateOnlyOnPhones />
   </div>
 </article>

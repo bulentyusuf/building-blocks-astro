@@ -160,6 +160,10 @@ can. No UI framework ships to the browser.
   edge to edge**: no side borders, no corners, `-mx-4` cancelling the gutter.
   Boxes are for thumbs, and the footer, which tops and tails the page with the
   header's boxed nav.
+- **On phones only the latest post is a big card.** The rest are slim rows with
+  the strand as a dot: a category tint would let a run of one strand take over.
+- **"Older posts" starts at eight posts.** Up to seven all show as cards. From
+  eight, six are cards and the rest are rows, so the list never holds just one.
 - **The dots light up under a mouse only**, never on touch or under reduced
   motion, and never behind text. The grid size in `DotGlow.astro` twins
   `global.css`.
