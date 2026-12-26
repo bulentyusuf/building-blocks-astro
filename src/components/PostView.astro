@@ -220,9 +220,9 @@ const indexed = german
 
       <div class="mx-auto w-full max-w-[49.25rem] xl:mx-0">
         <!-- 49.25rem is the 42rem measure plus this padding and edge: the
-             measure lives here, in rem, never on the prose in ch. Phones get
-             no panel. -->
-        <div class="pt-2 md:rounded-container md:border-2 md:border-edge-quiet md:bg-card md:px-14 md:py-12">
+             measure lives here, in rem, never on the prose in ch. On phones
+             the panel runs edge to edge, cancelling the page gutter. -->
+        <div class="-mx-4 border-y-2 border-edge-quiet bg-card px-4 py-8 md:mx-0 md:rounded-container md:border-2 md:px-14 md:py-12">
           <!-- Heading sizes are em, tracking the prose base. -->
           <div
             lang={lang}
