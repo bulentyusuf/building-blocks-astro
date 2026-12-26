@@ -1,6 +1,7 @@
 ---
+import CardByline from "./CardByline.astro";
 import CardCover from "./CardCover.astro";
-import CardMeta from "./CardMeta.astro";
+import CardStrand from "./CardStrand.astro";
 import { STRANDS, strandFor } from "../lib/strands";
 import type { ListPost } from "../lib/types";
 import { widont } from "../lib/typography";
@@ -57,7 +58,7 @@ const sizes =
         : "flex flex-col gap-3.5 px-4 md:px-4.5"
     }
   >
-    <CardMeta post={post} class="text-sm" showStrand={showStrand} />
+    {showStrand && <CardStrand post={post} class="text-sm" />}
     <h3
       class={
         across !== 2
@@ -75,5 +76,6 @@ const sizes =
     <p class="text-base leading-relaxed text-pretty md:text-[1.0625rem]">
       {widont(post.excerpt)}
     </p>
+    <CardByline post={post} />
   </div>
 </article>
