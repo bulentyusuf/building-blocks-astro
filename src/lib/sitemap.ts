@@ -73,7 +73,7 @@ export function sitemapXml({
       .filter((page) => ROUTED_PAGE_SLUGS.has(page.slug))
       .map((page) => ({
         url: `${SITE_URL}/${page.slug}`,
-        // The day only, as the page's own stamp shows it.
+        // The day only, as the page's own line shows it.
         lastModified: new Date(
           (page.sys.publishedAt ?? page.sys.firstPublishedAt)?.slice(0, 10) ??
             now,

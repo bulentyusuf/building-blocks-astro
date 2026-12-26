@@ -1,0 +1,19 @@
+---
+import { GERMAN_LOCALE } from "../lib/constants";
+import { formatLongDate } from "../lib/date";
+
+// "Updated 24 May 2026", set like the publish date.
+interface Props {
+  date: string;
+  german?: boolean;
+}
+const { date, german = false } = Astro.props;
+---
+
+<span
+  lang={german ? GERMAN_LOCALE : undefined}
+  class="font-ui text-sm tabular-nums text-brand-muted md:text-base"
+>
+  {german ? "Aktualisiert" : "Updated"}{" "}
+  <time datetime={date}>{formatLongDate(date, german)}</time>
+</span>

@@ -17,14 +17,14 @@ const { headings, lang, numbered = false } = Astro.props;
 
 {hasTableOfContents(headings) && (
   <>
-    {/* On phones a strip between the cover and the text, its arrow a button
-        like the cover's brush, pressed while open. A box from md. */}
+    {/* On phones a slim strip between the cover and the text, its arrow
+        centred under the cover's brush button. A box from md. */}
     <details class="group bg-brand-bg md:overflow-hidden md:rounded-container md:border-[3px] md:border-outline md:bg-card xl:hidden">
-      <summary class="list-none flex min-h-12 items-center justify-between gap-3 cursor-pointer select-none px-4 py-3 font-ui text-[1.375rem] leading-tight font-[800] max-md:-outline-offset-2 md:px-5 md:text-base md:leading-normal md:font-bold md:text-brand-muted">
+      <summary class="list-none flex min-h-12 items-center justify-between gap-3 cursor-pointer select-none px-4 font-ui text-[1.0625rem] leading-tight font-[800] max-md:-outline-offset-2 md:px-5">
         On this page
-        <span class="flex shrink-0 items-center justify-center transition-[translate,box-shadow] duration-150 motion-reduce:transition-none max-md:size-11 max-md:rounded-xl max-md:border-[3px] max-md:border-outline max-md:bg-card max-md:shadow-[3px_3px_0_var(--color-brand-crimson)] max-md:group-open:translate-[3px] max-md:group-open:shadow-none">
+        <span class="flex w-11 shrink-0 items-center justify-center md:w-auto">
           <svg
-            class="size-6 stroke-current md:size-4 md:stroke-none motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
+            class="size-6 stroke-current motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-180"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 20 20"
             fill="currentColor"

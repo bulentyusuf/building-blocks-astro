@@ -1,5 +1,5 @@
 ---
-import UpdatedStamp from "./UpdatedStamp.astro";
+import UpdatedDate from "./UpdatedDate.astro";
 import Layout from "../layouts/Layout.astro";
 import { getPage } from "../lib/api";
 import { SITE_TITLE, SITE_URL } from "../lib/constants";
@@ -21,7 +21,7 @@ const page = await getPage(slug, preview);
 if (!page)
   throw new Error(`No ${preview ? "draft" : "published"} page for "${slug}".`);
 
-// The day only, as the stamp shows it.
+// The day only, as the line shows it.
 const { publishedAt, firstPublishedAt } = page.sys;
 const lastUpdated = (publishedAt ?? firstPublishedAt)?.slice(0, 10);
 const title = `${page.title} | ${SITE_TITLE}`;
@@ -44,7 +44,7 @@ const title = `${page.title} | ${SITE_TITLE}`;
       </h1>
       {lastUpdated && (
         <p class="mt-5">
-          <UpdatedStamp date={lastUpdated} />
+          <UpdatedDate date={lastUpdated} />
         </p>
       )}
       <article class="-mx-4 mt-9 border-y-2 border-edge-quiet bg-card px-4 py-8 md:mx-0 md:rounded-container md:border-2 md:px-14 md:py-12">
