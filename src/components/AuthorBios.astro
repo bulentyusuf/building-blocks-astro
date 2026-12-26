@@ -20,20 +20,21 @@ const authors = Astro.props.authors.filter((a) => a.bio);
     <p class="mb-4 font-ui text-base font-bold text-brand-muted">Written by</p>
     <div class="divide-y-2 divide-edge-quiet overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
       {authors.map((author) => (
-        <div class="flex flex-col gap-5 px-5 py-6 sm:flex-row sm:px-7">
+        <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center px-5 py-6 sm:grid-rows-[auto_1fr] sm:items-start sm:px-7">
+          {/* The gap is the portrait's margin, so no portrait leaves no gap. */}
           {author.picture?.url && (
             <ContentfulImage
               src={author.picture.url}
               alt=""
               width={88}
               height={88}
-              class="h-22 w-22 shrink-0 rounded-full border-[3px] border-outline object-cover"
+              class="mr-4 h-20 w-20 rounded-full border-[3px] border-outline object-cover sm:row-span-2 sm:mr-5 sm:h-22 sm:w-22"
             />
           )}
-          <div class="flex flex-col gap-2.5">
-            <p class="font-ui text-[1.625rem] leading-none font-[800]">
-              {author.name}
-            </p>
+          <p class="col-start-2 font-ui text-[length:min(1.625rem,6.5vw)] leading-none font-[800] wrap-break-word">
+            {author.name}
+          </p>
+          <div class="col-span-2 mt-5 flex flex-col gap-2.5 sm:col-span-1 sm:col-start-2 sm:mt-2.5">
             {/* Sized and styled here, since the panel sits outside any prose
                 column: Preflight leaves a link looking like body text. */}
             <div
