@@ -60,7 +60,7 @@ A recurring subject of the blog is the process of building and maintaining it. M
 **Reading**
 
 - Light and dark colour schemes, following the operating system preference
-- Per-post table of contents, reading time, and an image lightbox
+- Per-post table of contents and an image lightbox
 - Shared bylines, with overlapping author portraits and a bio for each author at the foot of the post
 - Skip link, a single visible focus indicator across the site, and reduced-motion support
 
