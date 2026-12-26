@@ -78,9 +78,13 @@ const tappable =
         </nav>
       </div>
 
-      <!-- On phones, kept clear of the back-to-top button in the corner. -->
-      <p class="mt-6 pr-18 font-ui text-sm text-brand-muted md:pr-0">
-        {`© ${new Date().getFullYear()} ${SITE_AUTHOR} · Type set in Bricolage Grotesque, Literata and IBM Plex Mono`}
+      <!-- One short line on phones, so the back-to-top button in the corner
+           leaves it readable. -->
+      <p class="mt-6 font-ui text-sm text-brand-muted">
+        {`© ${new Date().getFullYear()} ${SITE_AUTHOR}`}{" "}
+        <span class="max-md:hidden">
+          · Type set in Bricolage Grotesque, Literata and IBM Plex Mono
+        </span>
       </p>
     </div>
   </div>
