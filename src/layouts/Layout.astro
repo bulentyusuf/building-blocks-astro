@@ -142,7 +142,7 @@ const strand = currentStrand(
       Skip to content
     </a>
     <DotGlow strand={strand?.slug} />
-    <Header strand={strand} />
+    <Header strand={strand} onSearch={path === "/search"} />
     <!-- Focusable, for browsers that do not move focus on a fragment jump. -->
     <main id="main" tabindex="-1" class="grow">
       <slot />

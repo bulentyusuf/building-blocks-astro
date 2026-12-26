@@ -1,7 +1,7 @@
 ---
 import type { Tag } from "../lib/types";
 
-// One tag for cards and the post page, written as #tag. A 2px ink edge and an
+// One tag for cards and the post page. A 2px ink edge and an
 // 8px radius: the edge marks it as a control.
 interface Props {
   tag: Tag;
@@ -22,6 +22,5 @@ const SIZES = {
     SIZES[size],
   ]}
 >
-  <span aria-hidden="true">#</span>
   {tag.name}
 </a>

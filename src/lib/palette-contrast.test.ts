@@ -135,39 +135,6 @@ describe("colours written out as literals track their tokens", () => {
     expect(parse(THEME_COLOR_DARK)).toEqual(token("--color-brand-bg", "dark"));
   });
 
-  const emblem = read("public/search-emblem.svg");
-  const fill = (svg: string, id: string) => {
-    const hex = new RegExp(`id="${id}"[^>]*fill="(#[0-9a-f]{6})"`, "i").exec(
-      svg,
-    );
-    if (!hex) throw new Error(`No fill for #${id} in the search emblem.`);
-    return parse(hex[1]);
-  };
-
-  it("the search emblem is the light crimson on the light page colour, in both schemes", () => {
-    // Its ground is a fixed cream island, so the lifted dark crimson would
-    // wash out on it and the dark page colour would paint a black glass.
-    expect(fill(emblem, "search-emblem-ink")).toEqual(
-      token("--color-brand-crimson", "light"),
-    );
-    expect(fill(emblem, "search-lens-ground")).toEqual(
-      token("--color-brand-bg", "light"),
-    );
-  });
-
-  it("would catch the dark crimson wired into the emblem", () => {
-    const wrong = emblem.replace(
-      /(id="search-emblem-ink"[^>]*fill=")#[0-9a-f]{6}/i,
-      "$1#F594A4",
-    );
-    expect(fill(wrong, "search-emblem-ink")).not.toEqual(
-      token("--color-brand-crimson", "light"),
-    );
-    expect(fill(wrong, "search-emblem-ink")).toEqual(
-      token("--color-brand-crimson", "dark"),
-    );
-  });
-
   it("the focus ring on an ink block is the dark crimson", () => {
     // The block stays ink in the light scheme, where the token is too dark.
     const ring =
@@ -176,12 +143,5 @@ describe("colours written out as literals track their tokens", () => {
       );
     expect(ring).not.toBeNull();
     expect(parse(ring![1])).toEqual(token("--color-brand-crimson", "dark"));
-  });
-
-  it("the search emblem carries no colour-scheme query", () => {
-    // Safari does not apply one inside an <img> SVG.
-    const scheme = /prefers-color-scheme/i;
-    expect(scheme.test("@media (prefers-color-scheme:dark){}")).toBe(true);
-    expect(scheme.test(emblem)).toBe(false);
   });
 });

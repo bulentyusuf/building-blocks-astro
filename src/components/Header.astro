@@ -4,8 +4,10 @@ import StrandChips from "./StrandChips.astro";
 
 interface Props {
   strand: { slug: string; onPost: boolean } | null;
+  /** The search page presses its own button, as a chip does. */
+  onSearch: boolean;
 }
-const { strand } = Astro.props;
+const { strand, onSearch } = Astro.props;
 ---
 
 <!-- One row from lg: logo, chips, search. Narrower, the chips drop to their own
@@ -17,7 +19,13 @@ const { strand } = Astro.props;
     <a
       href="/search"
       aria-label="Search"
-      class="ml-auto flex size-12 items-center justify-center rounded-xl border-[3px] border-outline bg-card text-brand-dark shadow-[3px_3px_0_var(--color-brand-crimson)] transition-[translate,box-shadow] duration-150 hover:translate-[3px] hover:shadow-none motion-reduce:transition-none md:shadow-[4px_4px_0_var(--color-brand-crimson)] md:hover:translate-[4px]"
+      aria-current={onSearch ? "page" : undefined}
+      class:list={[
+        "ml-auto flex size-12 items-center justify-center rounded-xl border-[3px] border-outline transition-[translate,box-shadow] duration-150 motion-reduce:transition-none",
+        onSearch
+          ? "translate-[3px] bg-brand-crimson text-brand-bg md:translate-[4px]"
+          : "bg-card text-brand-dark shadow-[3px_3px_0_var(--color-brand-crimson)] hover:translate-[3px] hover:shadow-none md:shadow-[4px_4px_0_var(--color-brand-crimson)] md:hover:translate-[4px]",
+      ]}
     >
       <svg
         aria-hidden="true"
