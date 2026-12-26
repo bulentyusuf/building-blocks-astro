@@ -2,11 +2,7 @@
 import NewWindowHint from "./NewWindowHint.astro";
 import PeekingMascots from "./PeekingMascots.astro";
 import SiteWordmark from "./SiteWordmark.astro";
-import {
-  SITE_AUTHOR,
-  SITE_FOOTER_BLURB,
-  SITE_REPO_URL,
-} from "../lib/constants";
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_REPO_URL } from "../lib/constants";
 import type { Author } from "../lib/types";
 
 interface Props {
@@ -29,7 +25,7 @@ const tappable =
       <div class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-6 md:grid-cols-[2fr_1fr_minmax(max-content,1fr)] md:gap-12">
         <div class="col-span-2 md:col-span-1">
           <SiteWordmark size="footer" />
-          <p class="mt-4 max-w-sm text-base">{SITE_FOOTER_BLURB}</p>
+          <p class="mt-4 max-w-sm text-base">{SITE_DESCRIPTION}</p>
         </div>
 
         <nav aria-label="Browse">
