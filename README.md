@@ -1,6 +1,6 @@
 # Be Useful.
 
-The source for [beuseful.net](https://beuseful.net), a personal blog about content, code, and making things with generative AI.
+The source for [beuseful.net](https://beuseful.net), a personal blog about building things with AI, plus films, games and gadgets.
 
 ## 👋 About
 
@@ -274,8 +274,8 @@ you deploy.
   `src/lib/security-headers.ts`, so local and preview builds name that site in
   their canonical links, sitemap, feed and social cards.
 - **Site identity (required).** In `src/lib/constants.ts`: `SITE_TITLE`,
-  `SITE_DESCRIPTION`, `HOME_TITLE`, `HOME_DESCRIPTION`, `SITE_AUTHOR` and
-  `SITE_FOOTER_BLURB`. The title also names the web manifest.
+  `SITE_DESCRIPTION`, `HOME_TITLE` and `SITE_AUTHOR`. The title also names the
+  web manifest.
 - **Repository link.** `SITE_REPO_URL` in `src/lib/constants.ts` is the
   footer's "Fork on GitHub" link. Point it at your fork, or remove the link
   from `src/components/Footer.astro`.

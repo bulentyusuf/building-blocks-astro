@@ -6,19 +6,14 @@ export const SITE_HOSTNAME = new URL(SITE_URL).hostname;
 
 export const SITE_TITLE = "Be Useful.";
 
+// Shown in the footer, search results, social previews and the feed.
 export const SITE_DESCRIPTION =
-  "A blog about building this blog, using AI assistance for code and content.";
+  "A blog about building things with AI, plus films, games and gadgets. Published in Munich.";
 
-// Home's own title and description. The title is short of the full site
-// description, which would run past Bing's cut-off.
-export const HOME_TITLE = `${SITE_TITLE} A blog about building this blog`;
-export const HOME_DESCRIPTION =
-  "A blog about building this blog, using AI assistance for code and content. Detours into films, games, single-board computers and mechanical keyboards.";
+// Short of the full site description, which would run past Bing's cut-off.
+export const HOME_TITLE = `${SITE_TITLE} A blog about building things with AI`;
 
 export const SITE_AUTHOR = "Bulent Yusuf";
-
-export const SITE_FOOTER_BLURB =
-  "A blog about building things with AI, plus films, games and gadgets. Published in Munich.";
 
 export const SITE_REPO_URL =
   "https://github.com/bulentyusuf/building-blocks-astro";
