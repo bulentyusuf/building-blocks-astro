@@ -76,7 +76,7 @@ const NEW_WINDOW_HINT =
 // Invisible until the page's script reveals it, so with scripts off nothing
 // announces a button that does nothing, and its arrival moves nothing.
 function copyButton(label: string): string {
-  return `<button type="button" data-copy="${label}" data-pagefind-ignore aria-label="Copy ${label}" class="tap-area invisible rounded-md border-[1.5px] border-white/60 bg-transparent px-2 py-1 font-mono text-xs text-white transition-colors hover:border-white hover:bg-white/10">Copy</button><span class="sr-only" role="status" aria-live="polite"></span>`;
+  return `<button type="button" data-copy="${label}" data-pagefind-ignore aria-label="Copy ${label}" class="tap-area invisible shrink-0 rounded-md border-[1.5px] border-white/60 bg-transparent px-2 py-1 font-mono text-xs text-white transition-colors hover:border-white hover:bg-white/10">Copy</button><span class="sr-only" role="status" aria-live="polite"></span>`;
 }
 
 const FIGURE_IMAGE =
@@ -138,13 +138,19 @@ function codeBlock(
     "aria-label": label,
     "data-copy-source": true,
   });
+  // A terminal command is retyped on another machine, so it wraps, with later
+  // rows indented under the first. Other code keeps its lines and scrolls.
+  const lines =
+    entry.language === "bash"
+      ? "[&_pre]:whitespace-pre-wrap [&_pre]:wrap-anywhere [&_.line]:inline-block [&_.line]:w-full [&_.line]:pl-[4ch] [&_.line]:-indent-[4ch]"
+      : "[&_pre]:w-max [&_pre]:min-w-full";
   const body = html
-    ? `<div${region} class="overflow-x-auto text-[0.78em] [&_pre]:m-0 [&_pre]:p-4 [&_pre]:w-max [&_pre]:min-w-full focus-visible:outline-offset-[-2px]">${html}</div>`
+    ? `<div${region} class="overflow-x-auto text-[0.78em] [&_pre]:m-0 [&_pre]:p-4 ${lines} focus-visible:outline-offset-[-2px]">${html}</div>`
     : `<pre${region} class="overflow-x-auto p-4 text-[0.78em] text-white/90 focus-visible:outline-offset-[-2px]"><code>${escapeHtml(entry.code)}</code></pre>`;
 
   // An ink block with a bar, flat. A grey edge in dark mode keeps it off the
   // page.
-  return `<div data-copy-root class="not-prose my-8 overflow-hidden rounded-content bg-surface-dark dark:border-2 dark:border-brand-muted"><div class="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-2 pointer-coarse:py-2.5 font-mono text-xs text-white/75"><span><span aria-hidden="true">// </span>${escapeHtml(tag)}</span>${copyButton("code")}</div>${body}</div>`;
+  return `<div data-copy-root class="not-prose my-8 overflow-hidden rounded-content bg-surface-dark dark:border-2 dark:border-brand-muted"><div class="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-2 pointer-coarse:py-2.5 font-mono text-xs text-white/75"><span class="min-w-0 wrap-anywhere"><span aria-hidden="true">// </span>${escapeHtml(tag)}</span>${copyButton("code")}</div>${body}</div>`;
 }
 
 function callout(entry: Callout): string {
@@ -274,12 +280,16 @@ export function renderRichText({
               .map((cell, i) => {
                 const flag = attributes({ "data-numeric": numeric[i] });
                 const narrow = short[i] ? " w-[1%] whitespace-nowrap" : "";
+                // On a phone a header may wrap, so it never sets the width.
+                const headNarrow = short[i]
+                  ? " w-[1%] md:whitespace-nowrap"
+                  : "";
                 // Contentful puts header cells only in the first row, so
                 // scope=col is right.
                 if (cell.nodeType === BLOCKS.TABLE_HEADER_CELL) {
-                  return `<th scope="col"${flag} class="border-b border-table-edge bg-table-header px-3 py-3 text-start font-semibold data-numeric:text-end${narrow}">${next(cell.content)}</th>`;
+                  return `<th scope="col"${flag} class="border-b border-table-edge bg-table-header px-3 py-3 text-start font-semibold data-numeric:text-end max-md:p-2 max-md:align-bottom max-md:first:pl-4${headNarrow}">${next(cell.content)}</th>`;
                 }
-                return `<td${flag} class="px-3 py-3 text-start align-top data-numeric:text-end data-numeric:tabular-nums${narrow}">${next(cell.content)}</td>`;
+                return `<td${flag} class="px-3 py-3 text-start align-top max-md:p-2 max-md:first:pl-4 data-numeric:text-end data-numeric:tabular-nums${narrow}">${next(cell.content)}</td>`;
               })
               .join("");
             // The last row drops its rule so it cannot double the edge.
@@ -288,8 +298,9 @@ export function renderRichText({
           .join("");
         // A focusable, named scroll region: Contentful gives no column hints
         // to reflow from. Two wrappers, because one element cannot both clip
-        // to the radius and scroll.
-        return `<div class="not-prose my-8 overflow-hidden rounded-content border border-table-edge"><div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table ${position}"><table class="w-full border-collapse text-[0.9em]"><tbody>${rows}</tbody></table></div></div>`;
+        // to the radius and scroll. On phones it runs edge to edge in smaller
+        // type, and an edge is shaded while there is more past it.
+        return `<div class="not-prose my-8 overflow-hidden rounded-content border border-table-edge max-md:-mx-4 max-md:rounded-none max-md:border-x-0"><div class="scroll-shade overflow-x-auto" tabindex="0" role="region" aria-label="Table ${position}"><table class="w-full border-collapse text-[0.9em] max-md:text-[0.82em] max-md:leading-snug"><tbody>${rows}</tbody></table></div></div>`;
       },
       [BLOCKS.EMBEDDED_ASSET]: (node) => {
         const id = node.data.target.sys.id;

@@ -156,8 +156,8 @@ can. No UI framework ships to the browser.
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
   box or picture you only read has none. The logo is the one link without,
   and so is a post card on phones.
-- **On phones, reading panels, covers, the contents strip and post cards run
-  edge to edge**: no side borders, no corners, `-mx-4` cancelling the gutter.
+- **On phones, reading panels, covers, tables, the contents strip and post cards
+  run edge to edge**: no side borders, no corners, `-mx-4` cancelling the gutter.
   Boxes are for thumbs, and the footer, which tops and tails the page with the
   header's boxed nav.
 - **On phones only the latest post is a big card.** The rest are slim rows with
@@ -177,6 +177,8 @@ can. No UI framework ships to the browser.
 - **One scroll offset, `scroll-padding-top` on `html`.** Never `scroll-mt-*`.
 - **There are no sidenotes.** A callout is the only boxed aside. Inline embeds
   render nothing.
+- **Terminal code wraps, other code scrolls.** Commands get retyped on another
+  machine, so none may be cut off.
 - **Write whole class strings.** A class glued to `${...}` is never generated.
 - **`src/lib/highlight.ts` imports each grammar and the theme by name**, never
   the `shiki` entry, and replaces min-dark's comment colour at highlight time.
@@ -195,7 +197,8 @@ block 2`), or a code block's filename.
 - **A control that needs a script is revealed by that script.** With scripts
   off there is no copy or enlarge button that does nothing.
 - **The lightbox is a native `<dialog>` via `showModal()`.** No hand-rolled
-  focus trap, Escape handler or scroll lock.
+  focus trap, Escape handler or scroll lock. On phones the picture opens wider
+  than the screen and is dragged, or a screenshot stays unreadable.
 
 ## Testing and workflow
 

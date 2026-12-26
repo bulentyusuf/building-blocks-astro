@@ -9,14 +9,14 @@
      must match worthEnlarging(). -->
 <dialog
   id="lightbox"
-  class="fixed inset-0 m-0 size-full max-h-none max-w-none items-center justify-center bg-transparent p-4 open:flex md:p-8 backdrop:bg-black/80"
+  class="fixed inset-0 m-0 size-full max-h-none max-w-none items-center justify-center bg-transparent open:flex md:p-8 backdrop:bg-black/80"
 >
   <!-- A focus exception. Crimson is about 1.7:1 on the backdrop, white clears
        12:1. -->
   <button
     type="button"
     aria-label="Close enlarged image"
-    class="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/40 bg-black/40 text-white hover:bg-brand-crimson focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+    class="absolute top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/40 bg-black/40 text-white hover:bg-brand-crimson focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
   >
     <svg
       width="20"
@@ -36,12 +36,18 @@
   <!-- Sized to the picture, so only the picture stops a click. A white
        hairline, because a grey edge glares on black. The caption has its own
        black backing, because the backdrop lets the page through. -->
-  <figure class="flex max-h-full flex-col">
-    <img
-      alt=""
-      sizes="100vw"
-      class="max-h-[75vh] w-full h-auto object-contain border-2 border-white/15"
-    />
+  <figure class="flex max-h-full w-full flex-col md:w-(--fitted)">
+    <!-- On a phone the picture is wider than the screen and this scrolls. -->
+    <div
+      role="region"
+      aria-label="Enlarged picture"
+      class="max-h-[75vh] overflow-auto overscroll-contain border-white/15 focus-visible:outline-white focus-visible:outline-offset-[-2px] max-md:border-y-2 md:contents"
+    >
+      <img
+        alt=""
+        class="h-auto w-(--panned) max-w-none object-contain border-white/15 md:max-h-[75vh] md:w-full md:border-2"
+      />
+    </div>
     <figcaption
       id="lightbox-caption"
       class="mt-1.5 self-center bg-black px-2 py-0.5 text-center text-sm italic text-white/80"
@@ -49,17 +55,40 @@
   </figure>
 </dialog>
 
+<!-- What tells a phone reader the picture opens. With a mouse the cursor does. -->
+<template id="enlarge-sign">
+  <span
+    aria-hidden="true"
+    class="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-xl border-2 border-outline bg-card text-brand-dark shadow-[3px_3px_0_var(--color-strand-blogging-shadow)] group-active:translate-[3px] group-active:shadow-none md:hidden"
+  >
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+    </svg>
+  </span>
+</template>
+
 <script>
-  import { enlargedWidth, worthEnlarging } from "../lib/lightbox";
+  import { enlargedWidth, pannedWidth, worthEnlarging } from "../lib/lightbox";
 
   const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+  const sign = document.querySelector<HTMLTemplateElement>("#enlarge-sign");
   const images = [
     ...document.querySelectorAll<HTMLImageElement>("img[data-lightbox]"),
   ];
 
-  if (dialog && images.length > 0) {
+  if (dialog && sign && images.length > 0) {
     const view = dialog.querySelector("img")!;
     const frame = dialog.querySelector("figure")!;
+    const pan = view.parentElement!;
     const caption = dialog.querySelector("figcaption")!;
     const closeButton = dialog.querySelector("button")!;
     let opener: HTMLElement | null = null;
@@ -82,11 +111,13 @@
       // or the last picture lingers until the sharp one arrives.
       showing = image;
       view.removeAttribute("srcset");
+      view.sizes = `(width < 48rem) ${pannedWidth(width, height)}, 100vw`;
       view.src = image.currentSrc || image.src;
       requestAnimationFrame(() => {
         if (showing === image) view.srcset = image.srcset;
       });
-      frame.style.width = enlargedWidth(width, height);
+      frame.style.setProperty("--fitted", enlargedWidth(width, height));
+      frame.style.setProperty("--panned", pannedWidth(width, height));
       // A German page's figure carries its own language; the dialog does not.
       frame.lang = image.closest("figure")?.lang ?? "";
       caption.textContent = text;
@@ -98,6 +129,10 @@
       else dialog.setAttribute("aria-label", image.alt || "Enlarged image");
       opener = image.parentElement;
       dialog.showModal();
+      pan.scrollTo(0, 0);
+      // A keyboard reaches the rest of the picture only through a tab stop.
+      if (pan.scrollWidth > pan.clientWidth) pan.tabIndex = 0;
+      else pan.removeAttribute("tabindex");
       // Set explicitly, because engines differ on where focus lands.
       closeButton.focus();
     };
@@ -136,11 +171,12 @@
           const verb = document.createElement("span");
           verb.className = "sr-only";
           verb.textContent = image.alt ? "Enlarge image: " : "Enlarge image";
-          button.className = "mx-auto block w-full cursor-zoom-in";
+          button.className =
+            "group relative mx-auto block w-full cursor-zoom-in";
           button.style.maxWidth = image.style.maxWidth;
           button.addEventListener("click", () => open(image));
           image.before(button);
-          button.append(verb, image);
+          button.append(verb, image, sign!.content.cloneNode(true));
         } else if (
           !worth &&
           offered &&
