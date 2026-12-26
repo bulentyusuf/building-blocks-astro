@@ -142,7 +142,11 @@ const indexed = german
     </p>
     <div class="mt-7">
       <Avatar authors={authors}>
-        <span class="tabular-nums text-brand-muted" lang={lang}>
+        <span
+          slot="date"
+          class="text-sm tabular-nums text-brand-muted md:text-base"
+          lang={lang}
+        >
           <time datetime={post.date}>{formatLongDate(post.date, german)}</time>
           {` · ${readingTime}`}
         </span>
