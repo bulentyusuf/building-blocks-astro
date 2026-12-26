@@ -1,6 +1,6 @@
 # Be Useful.
 
-The source for [beuseful.net](https://beuseful.net), a personal blog about building things with AI, plus films, games and gadgets.
+The source for [beuseful.net](https://beuseful.net), a personal blog about making things with AI, plus films, games and gadgets.
 
 ## 👋 About
 

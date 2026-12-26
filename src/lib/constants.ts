@@ -8,10 +8,10 @@ export const SITE_TITLE = "Be Useful.";
 
 // Shown in the footer, search results, social previews and the feed.
 export const SITE_DESCRIPTION =
-  "A blog about building things with AI, plus films, games and gadgets. Published in Munich.";
+  "A blog about making things with AI, plus films, games and gadgets. Published in Munich.";
 
 // Short of the full site description, which would run past Bing's cut-off.
-export const HOME_TITLE = `${SITE_TITLE} A blog about building things with AI`;
+export const HOME_TITLE = `${SITE_TITLE} A blog about making things with AI`;
 
 export const SITE_AUTHOR = "Bulent Yusuf";
 
