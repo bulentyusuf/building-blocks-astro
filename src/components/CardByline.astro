@@ -6,12 +6,16 @@ import type { ListPost } from "../lib/types";
 // Last on a card, as on the post itself: title, intro, byline.
 interface Props {
   post: ListPost;
+  /** For the slim rows, which have no room for names. */
+  dateOnlyOnPhones?: boolean;
 }
-const { post } = Astro.props;
+const { post, dateOnlyOnPhones = false } = Astro.props;
 ---
 
 <p class="font-ui text-sm font-semibold tabular-nums text-brand-muted">
-  {formatAuthorsByline(postAuthors(post))} ·{" "}
+  <span class:list={[dateOnlyOnPhones && "max-md:hidden"]}>
+    {formatAuthorsByline(postAuthors(post))} ·{" "}
+  </span>
   <time datetime={post.date} class="whitespace-nowrap">
     {formatLongDate(post.date)}
   </time>

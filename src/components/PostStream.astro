@@ -6,8 +6,8 @@ import PostRow from "./PostRow.astro";
 import { postTags } from "../lib/tags";
 import type { ListPost } from "../lib/types";
 
-// The latest post as a feature card, five more as cards, then every older
-// post as a row. Home, strand, tag and author pages share it.
+// The latest post as a feature card, five more as cards (slim rows on phones),
+// then every older post as a row. Home, strand, tag and author pages share it.
 interface Props {
   posts: ListPost[];
   /** Posts with a German version, for the rows' DE marker. */
@@ -50,13 +50,10 @@ const cardAcross = (i: number) =>
   <section class="mt-16">
     <Label>Previous posts</Label>
     <ul
-      class={
-        five
-          ? "-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9 xl:grid-cols-6"
-          : across === 3
-            ? "-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9 xl:grid-cols-3"
-            : "-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9"
-      }
+      class:list={[
+        "-mx-4 grid max-md:divide-y max-md:divide-hairline max-md:border-y-2 max-md:border-edge-quiet md:mx-0 md:grid-cols-2 md:gap-9",
+        five ? "xl:grid-cols-6" : across === 3 && "xl:grid-cols-3",
+      ]}
     >
       {previous.map((post, i) => (
         <li
