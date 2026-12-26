@@ -15,14 +15,14 @@ import { groupPostsByTag } from "../lib/tags";
 const tags = groupPostsByTag(await getAllPosts(false)).map((g) => g.tag);
 
 // The main link must be an <a> for the components' keyboard handling. meta.url
-// wins over the file path; the strand pill and date read the post's indexed
+// wins over the file path; the strand and date read the post's indexed
 // meta. A string, because the braces are the template's, not Astro's.
 const RESULT_TEMPLATE = `
 <script type="text/pagefind-template">
   <li class="result-item px-5 py-6 sm:px-7">
     <p class="mb-2.5 flex flex-wrap items-center gap-2.5">
       {{#if meta.strand}}
-      <span class="{{ meta.strandfill }} rounded-full border-2 border-brand-dark px-2 py-0.5 font-ui text-xs font-bold uppercase tracking-[0.06em] text-on-strand">{{ meta.strand }}</span>
+      <span class="flex items-center gap-2 font-ui text-[0.9375rem] font-bold"><span aria-hidden="true" class="{{ meta.strandfill }} size-3 shrink-0 rounded-full border-2 border-brand-dark md:size-3.5"></span>{{ meta.strand }}</span>
       {{/if}}
       {{#if meta.date}}
       <span class="font-ui text-[0.9375rem] font-semibold tabular-nums text-brand-muted">{{ meta.date }}</span>
@@ -187,7 +187,7 @@ const RESULT_TEMPLATE = `
     /* The input's own 1px edge is hidden; its host draws the 3px ink box. */
     --pf-border: transparent;
     --pf-border-focus: var(--color-brand-crimson);
-    --pf-border-radius: 0.6875rem;
+    --pf-border-radius: 0.3125rem;
     --pf-input-height: 3.625rem;
     --pf-input-font-size: 1.375rem;
     --pf-summary-font-size: 1rem;
@@ -217,7 +217,7 @@ const RESULT_TEMPLATE = `
     --pf-font: var(--font-ui), sans-serif;
     display: block;
     border: 3px solid var(--color-outline);
-    border-radius: 14px;
+    border-radius: var(--radius-xl);
     background-color: var(--color-card);
     /* Holds the box's height before its script loads. */
     min-height: calc(var(--pf-input-height) + 6px);
@@ -226,7 +226,7 @@ const RESULT_TEMPLATE = `
     display: block;
     overflow: hidden;
     border: 2px solid var(--color-edge-quiet);
-    border-radius: 1.5rem;
+    border-radius: var(--radius-container);
     background-color: var(--color-card);
   }
   .pagefind-scope .result-item:nth-child(even) {

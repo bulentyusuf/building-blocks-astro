@@ -1,5 +1,4 @@
 ---
-import StrandPill from "./StrandPill.astro";
 import { formatAuthorsByline, postAuthors } from "../lib/authors";
 import { formatLongDate } from "../lib/date";
 import { strandFor } from "../lib/strands";
@@ -18,8 +17,16 @@ const strand = showStrand ? strandFor(post.category) : undefined;
 
 <p class:list={["flex flex-wrap items-center gap-2.5", className]}>
   {strand && (
-    <span class="shrink-0">
-      <StrandPill strand={strand} />
+    // The archive rows' dot and name.
+    <span class="flex shrink-0 items-center gap-2 font-ui font-bold">
+      <span
+        aria-hidden="true"
+        class:list={[
+          "size-3 shrink-0 rounded-full border-2 border-brand-dark md:size-3.5",
+          strand.fill,
+        ]}
+      />
+      {strand.label}
     </span>
   )}
   <span class:list={["font-ui font-semibold tabular-nums", bylineClass]}>

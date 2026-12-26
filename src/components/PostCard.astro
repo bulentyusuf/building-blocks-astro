@@ -17,10 +17,10 @@ const strand = strandFor(post.category) ?? STRANDS[0];
 const closing = across === "closing";
 // Each claim keeps rem spacing and the px borders apart, so it stays exact
 // at any font size. The frame is 70rem inside its padding, gaps 2.25rem.
-const twoAcross = `(width < 48rem) calc(100vw - 2rem - 6px), (width < 75rem) calc(50vw - 3.625rem - 6px), `;
+const twoAcross = `(width < 48rem) 100vw, (width < 75rem) calc(50vw - 3.625rem - 6px), `;
 // Below xl the closing card's cover fills the card's height, which follows
 // its text, so it is drawn wider than its column: claim the whole row.
-const closingRow = `(width < 48rem) calc(100vw - 2rem - 6px), (width < 75rem) calc(100vw - 5rem - 6px), (width < 80rem) calc(70rem - 6px), `;
+const closingRow = `(width < 48rem) 100vw, (width < 75rem) calc(100vw - 5rem - 6px), (width < 80rem) calc(70rem - 6px), `;
 const sizes =
   across === 2
     ? `${twoAcross}calc(33.875rem - 6px)`
@@ -32,10 +32,10 @@ const sizes =
 <!-- Whole class strings throughout, so Tailwind sees each one. -->
 <article
   class:list={[
-    "relative border-[3px] border-outline bg-card transition-[translate,box-shadow] duration-150 hover:shadow-none motion-reduce:transition-none hover:translate-[3px] md:hover:translate-[4px]",
+    "relative border-b-[3px] border-outline bg-card md:border-[3px] transition-[translate,box-shadow] duration-150 md:hover:shadow-none motion-reduce:transition-none md:hover:translate-[4px]",
     closing
-      ? "flex w-full flex-col gap-4 overflow-hidden rounded-container pb-5 md:max-xl:grid md:max-xl:grid-cols-2 md:max-xl:gap-x-9 md:max-xl:pb-0"
-      : "flex w-full flex-col gap-4 overflow-hidden rounded-container pb-5",
+      ? "flex w-full flex-col gap-4 overflow-hidden md:rounded-container pb-5 md:max-xl:grid md:max-xl:grid-cols-2 md:max-xl:gap-x-9 md:max-xl:pb-0"
+      : "flex w-full flex-col gap-4 overflow-hidden md:rounded-container pb-5",
     strand.cardShadow,
   ]}
 >
@@ -53,8 +53,8 @@ const sizes =
   <div
     class={
       closing
-        ? "flex flex-col gap-3.5 px-4.5 md:max-xl:self-center md:max-xl:py-5 md:max-xl:pl-0"
-        : "flex flex-col gap-3.5 px-4.5"
+        ? "flex flex-col gap-3.5 px-4 md:px-4.5 md:max-xl:self-center md:max-xl:py-5 md:max-xl:pl-0"
+        : "flex flex-col gap-3.5 px-4 md:px-4.5"
     }
   >
     <CardMeta post={post} class="text-sm" showStrand={showStrand} />

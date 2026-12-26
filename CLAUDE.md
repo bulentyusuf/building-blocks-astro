@@ -154,12 +154,18 @@ can. No UI framework ships to the browser.
 - **Border roles are not interchangeable**: the hairline (dividers), the table
   tokens, the quiet edge (read) and the ink edge (pressed).
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
-  box or picture you only read has none. The logo is the one link without.
+  box or picture you only read has none. The logo is the one link without,
+  and so is a post card on phones.
+- **On phones, reading panels and post cards run edge to edge**: no side
+  borders, no corners, `-mx-4` cancelling the gutter. Boxes are for thumbs.
 - **The dots light up under a mouse only**, never on touch or under reduced
   motion, and never behind text. The grid size in `DotGlow.astro` twins
   `global.css`.
 - **Corners come from three radius tokens by role**: `rounded-container`,
-  `-content`, `-nested`. No literal radius on a box.
+  `-content`, `-nested`. No literal radius on a box. The container
+  and control radii are both 8px.
+- **A post's strand is a dot and its name**, on cards, rows and search
+  results. There is no strand pill.
 - **One focus indicator, in `@layer base`.** The named exceptions are the
   controls floating over mixed grounds.
 - **One scroll offset, `scroll-padding-top` on `html`.** Never `scroll-mt-*`.

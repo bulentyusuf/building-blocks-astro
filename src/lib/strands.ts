@@ -3,13 +3,13 @@
 export type Strand = {
   slug: string;
   label: string;
-  /** Pill and pressed-chip fill. Cream text sits on it in both schemes. */
+  /** Dot and pressed-chip fill. Cream text sits on it in both schemes. */
   fill: string;
   /** The hard shadow under a card or chip, lifted in dark mode. */
   shadow: string;
-  /** A card's shadow: 3px on mobile, 4px from md. */
+  /** A card's shadow, from md: on phones a card runs edge to edge. */
   cardShadow: string;
-  /** The feature card's: 3px on mobile, 6px from md. */
+  /** The feature card's, from md. */
   featureShadow: string;
   /** The colour the page's dots warm to under a mouse. */
   glow: string;
@@ -21,10 +21,8 @@ export const STRANDS: Strand[] = [
     label: "Blogging",
     fill: "bg-strand-blogging",
     shadow: "shadow-[4px_4px_0_var(--color-strand-blogging-shadow)]",
-    cardShadow:
-      "shadow-[3px_3px_0_var(--color-strand-blogging-shadow)] md:shadow-[4px_4px_0_var(--color-strand-blogging-shadow)]",
-    featureShadow:
-      "shadow-[3px_3px_0_var(--color-strand-blogging-shadow)] md:shadow-[6px_6px_0_var(--color-strand-blogging-shadow)]",
+    cardShadow: "md:shadow-[4px_4px_0_var(--color-strand-blogging-shadow)]",
+    featureShadow: "md:shadow-[6px_6px_0_var(--color-strand-blogging-shadow)]",
     glow: "[--glow:var(--color-strand-blogging-shadow)]",
   },
   {
@@ -32,10 +30,8 @@ export const STRANDS: Strand[] = [
     label: "Films",
     fill: "bg-strand-films",
     shadow: "shadow-[4px_4px_0_var(--color-strand-films-shadow)]",
-    cardShadow:
-      "shadow-[3px_3px_0_var(--color-strand-films-shadow)] md:shadow-[4px_4px_0_var(--color-strand-films-shadow)]",
-    featureShadow:
-      "shadow-[3px_3px_0_var(--color-strand-films-shadow)] md:shadow-[6px_6px_0_var(--color-strand-films-shadow)]",
+    cardShadow: "md:shadow-[4px_4px_0_var(--color-strand-films-shadow)]",
+    featureShadow: "md:shadow-[6px_6px_0_var(--color-strand-films-shadow)]",
     glow: "[--glow:var(--color-strand-films-shadow)]",
   },
   {
@@ -43,10 +39,8 @@ export const STRANDS: Strand[] = [
     label: "Games & Gadgets",
     fill: "bg-strand-games",
     shadow: "shadow-[4px_4px_0_var(--color-strand-games-shadow)]",
-    cardShadow:
-      "shadow-[3px_3px_0_var(--color-strand-games-shadow)] md:shadow-[4px_4px_0_var(--color-strand-games-shadow)]",
-    featureShadow:
-      "shadow-[3px_3px_0_var(--color-strand-games-shadow)] md:shadow-[6px_6px_0_var(--color-strand-games-shadow)]",
+    cardShadow: "md:shadow-[4px_4px_0_var(--color-strand-games-shadow)]",
+    featureShadow: "md:shadow-[6px_6px_0_var(--color-strand-games-shadow)]",
     glow: "[--glow:var(--color-strand-games-shadow)]",
   },
 ];

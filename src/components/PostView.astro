@@ -97,7 +97,7 @@ const body = renderRichText({
 });
 
 // The indexed region. `url` gives search results the extensionless route; the
-// strand feeds the result's pill and the date.
+// strand feeds the result's dot and the date.
 const indexed = german
   ? {}
   : {
@@ -251,7 +251,7 @@ const indexed = german
   {morePosts.length > 0 && (
     <section class="mt-20">
       <Label>More like this</Label>
-      <ul class="grid gap-8 md:grid-cols-2 md:gap-9">
+      <ul class="-mx-4 grid md:mx-0 md:grid-cols-2 md:gap-9">
         {morePosts.map((card) => (
           <li class="flex">
             <PostCard post={card} showStrand across={2} />
