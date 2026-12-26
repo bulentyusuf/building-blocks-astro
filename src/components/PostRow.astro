@@ -48,7 +48,11 @@ const strand = showStrand ? strandFor(post.category) : undefined;
   <span class="order-1 w-full sm:order-2 sm:w-auto">
     <a
       href={`/posts/${post.slug}`}
-      class="font-ui text-xl leading-snug font-bold after:absolute after:inset-0 after:content-[''] transition-colors duration-200 hover:text-brand-crimson"
+      class:list={[
+        "font-ui leading-snug font-bold after:absolute after:inset-0 after:content-[''] transition-colors duration-200 hover:text-brand-crimson",
+        // On phones, no larger than the slim cards above an older-posts list.
+        date === "long" ? "text-lg md:text-xl" : "text-xl",
+      ]}
     >
       {widont(post.title)}
     </a>
