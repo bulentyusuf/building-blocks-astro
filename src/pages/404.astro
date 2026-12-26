@@ -2,9 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/constants";
 
-// Raised like a header button, so a way out reads as pressable.
-const action =
-  "inline-flex min-h-11 items-center rounded-xl border-[3px] border-outline bg-card px-5 font-ui text-base font-semibold shadow-[4px_4px_0_var(--color-brand-crimson)] transition-[translate,box-shadow] duration-150 hover:translate-[4px] hover:shadow-none motion-reduce:transition-none";
 const digit =
   "grid aspect-square place-items-center rounded-container bg-block font-display text-[5.25rem] leading-none font-[800] text-on-strand md:text-[10.5rem]";
 ---
@@ -47,17 +44,15 @@ const digit =
       <p class="mt-5 text-lg leading-relaxed text-pretty md:text-[1.375rem]">
         Someone fed it after midnight. The page you wanted is gone.
       </p>
-      <nav
-        aria-label="Recovery options"
-        class="mt-8 flex flex-wrap items-center justify-center gap-4"
-      >
-        <a href="/search" class={action}>
-          Search
+      <!-- One way out: the header already offers search and the archive. -->
+      <p class="mt-8">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center rounded-xl border-[3px] border-outline bg-card px-5 font-ui text-base font-semibold shadow-[4px_4px_0_var(--color-brand-crimson)] transition-[translate,box-shadow] duration-150 hover:translate-[4px] hover:shadow-none motion-reduce:transition-none"
+        >
+          Back to the homepage
         </a>
-        <a href="/archive" class={action}>
-          Archive
-        </a>
-      </nav>
+      </p>
     </section>
   </div>
 </Layout>
