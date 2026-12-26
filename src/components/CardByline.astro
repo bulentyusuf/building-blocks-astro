@@ -1,0 +1,18 @@
+---
+import { formatAuthorsByline, postAuthors } from "../lib/authors";
+import { formatLongDate } from "../lib/date";
+import type { ListPost } from "../lib/types";
+
+// Last on a card, as on the post itself: title, intro, byline.
+interface Props {
+  post: ListPost;
+}
+const { post } = Astro.props;
+---
+
+<p class="font-ui text-sm font-semibold tabular-nums text-brand-muted">
+  {formatAuthorsByline(postAuthors(post))} ·{" "}
+  <time datetime={post.date} class="whitespace-nowrap">
+    {formatLongDate(post.date)}
+  </time>
+</p>

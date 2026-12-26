@@ -1,0 +1,25 @@
+---
+import { strandFor } from "../lib/strands";
+import type { ListPost } from "../lib/types";
+
+// The archive rows' dot and name, above a card's title.
+interface Props {
+  post: ListPost;
+  class: string;
+}
+const { post, class: className } = Astro.props;
+const strand = strandFor(post.category);
+---
+
+{strand && (
+  <p class:list={["flex items-center gap-2 font-ui font-bold", className]}>
+    <span
+      aria-hidden="true"
+      class:list={[
+        "size-3 shrink-0 rounded-full border-2 border-brand-dark md:size-3.5",
+        strand.fill,
+      ]}
+    />
+    {strand.label}
+  </p>
+)}
