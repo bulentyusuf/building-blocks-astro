@@ -3,8 +3,8 @@ import { STRANDS } from "../lib/strands";
 
 // The header's chips on every page, the strands then the archive. Links, not
 // filters: a strand page or the archive presses its own chip as
-// aria-current="page". A post tints its strand's chip pale and leaves it
-// raised, as "true", since there the chip still leads somewhere.
+// aria-current="page". A post's strand is "true", pale and raised, since the
+// chip still leads somewhere, and underlined so colour is not the only cue.
 interface Props {
   current: { slug: string; onPost: boolean } | null;
 }
@@ -42,7 +42,9 @@ const dot = "size-[18px] shrink-0 rounded-full border-2";
             ? `${pressed} ${strand.fill} text-on-strand`
             : `${raised} ${strand.shadow}`,
           !on && "bg-card",
-          on && !pressedIn && `${strand.pale} text-surface-dark`,
+          on &&
+            !pressedIn &&
+            `${strand.pale} text-surface-dark underline decoration-[3px] underline-offset-[5px]`,
         ]}
       >
         <span
