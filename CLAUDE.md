@@ -156,8 +156,10 @@ can. No UI framework ships to the browser.
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
   box or picture you only read has none. The logo is the one link without,
   and so is a post card on phones.
-- **On phones, reading panels and post cards run edge to edge**: no side
-  borders, no corners, `-mx-4` cancelling the gutter. Boxes are for thumbs.
+- **On phones, reading panels, covers, the contents strip and post cards run
+  edge to edge**: no side borders, no corners, `-mx-4` cancelling the gutter.
+  Boxes are for thumbs, and the footer, which tops and tails the page with the
+  header's boxed nav.
 - **The dots light up under a mouse only**, never on touch or under reduced
   motion, and never behind text. The grid size in `DotGlow.astro` twins
   `global.css`.
