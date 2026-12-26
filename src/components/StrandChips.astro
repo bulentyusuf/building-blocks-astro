@@ -3,8 +3,8 @@ import { STRANDS } from "../lib/strands";
 
 // The header's chips on every page, the strands then the archive. Links, not
 // filters: a strand page or the archive presses its own chip as
-// aria-current="page"; a post presses its strand as "true", since the chip
-// links away.
+// aria-current="page". A post tints its strand's chip pale and leaves it
+// raised, as "true", since there the chip still leads somewhere.
 interface Props {
   current: { slug: string; onPost: boolean } | null;
 }
@@ -18,9 +18,9 @@ const chip =
   "flex h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl border-[3px] border-outline pr-3 pl-2.5 font-display text-[0.9375rem] font-[800] transition-[translate,box-shadow] duration-150 motion-reduce:transition-none md:h-12 md:px-4 md:text-lg";
 // Raised until hovered. Pressed is the same chip already pushed in, flat.
 // Every fill is opaque, so the graph paper never shows through.
-const raised = "bg-card hover:translate-[4px] hover:shadow-none";
+const raised = "hover:translate-[4px] hover:shadow-none";
 const pressed = "translate-[4px]";
-const dot = "size-[18px] shrink-0 rounded-full border-2 border-brand-dark";
+const dot = "size-[18px] shrink-0 rounded-full border-2";
 ---
 
 <nav
@@ -30,6 +30,7 @@ const dot = "size-[18px] shrink-0 rounded-full border-2 border-brand-dark";
 >
   {STRANDS.map((strand) => {
     const on = current?.slug === strand.slug;
+    const pressedIn = on && !current.onPost;
     return (
       <a
         href={`/categories/${strand.slug}`}
@@ -37,14 +38,20 @@ const dot = "size-[18px] shrink-0 rounded-full border-2 border-brand-dark";
         class:list={[
           chip,
           "md:pl-3",
-          on
+          pressedIn
             ? `${pressed} ${strand.fill} text-on-strand`
             : `${raised} ${strand.shadow}`,
+          !on && "bg-card",
+          on && !pressedIn && `${strand.pale} text-surface-dark`,
         ]}
       >
         <span
           aria-hidden="true"
-          class:list={[dot, on ? "bg-on-strand" : strand.fill]}
+          class:list={[
+            dot,
+            pressedIn ? "bg-on-strand" : strand.fill,
+            on && !pressedIn ? "border-surface-dark" : "border-brand-dark",
+          ]}
         />
         {strand.label}
       </a>
@@ -57,7 +64,7 @@ const dot = "size-[18px] shrink-0 rounded-full border-2 border-brand-dark";
       chip,
       onArchive
         ? `${pressed} bg-archive text-surface-dark`
-        : `${raised} shadow-[4px_4px_0_var(--color-archive-shadow)]`,
+        : `${raised} bg-card shadow-[4px_4px_0_var(--color-archive-shadow)]`,
     ]}
   >
     Archive
@@ -67,7 +74,7 @@ const dot = "size-[18px] shrink-0 rounded-full border-2 border-brand-dark";
 <script>
   const nav = document.querySelector<HTMLElement>("[data-strands]");
   if (nav) {
-    // A pressed chip cut off at the edge scrolls fully into view. scrollLeft,
+    // The current chip cut off at the edge scrolls fully into view. scrollLeft,
     // not scrollIntoView, so the page never moves. Again once the fonts are in,
     // since they change the chips' widths.
     const on = nav.querySelector<HTMLElement>("[aria-current]");

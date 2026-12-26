@@ -5,6 +5,8 @@ export type Strand = {
   label: string;
   /** Dot and pressed-chip fill. Cream text sits on it in both schemes. */
   fill: string;
+  /** The chip's fill on a post in the strand. Dark text in both schemes. */
+  pale: string;
   /** The hard shadow under a card or chip, lifted in dark mode. */
   shadow: string;
   /** A card's shadow, from md: on phones a card runs edge to edge. */
@@ -20,6 +22,7 @@ export const STRANDS: Strand[] = [
     slug: "blogging",
     label: "Blogging",
     fill: "bg-strand-blogging",
+    pale: "bg-strand-blogging-pale",
     shadow: "shadow-[4px_4px_0_var(--color-strand-blogging-shadow)]",
     cardShadow: "md:shadow-[4px_4px_0_var(--color-strand-blogging-shadow)]",
     featureShadow: "md:shadow-[6px_6px_0_var(--color-strand-blogging-shadow)]",
@@ -29,6 +32,7 @@ export const STRANDS: Strand[] = [
     slug: "films",
     label: "Films",
     fill: "bg-strand-films",
+    pale: "bg-strand-films-pale",
     shadow: "shadow-[4px_4px_0_var(--color-strand-films-shadow)]",
     cardShadow: "md:shadow-[4px_4px_0_var(--color-strand-films-shadow)]",
     featureShadow: "md:shadow-[6px_6px_0_var(--color-strand-films-shadow)]",
@@ -38,6 +42,7 @@ export const STRANDS: Strand[] = [
     slug: "games-and-gadgets",
     label: "Games & Gadgets",
     fill: "bg-strand-games",
+    pale: "bg-strand-games-pale",
     shadow: "shadow-[4px_4px_0_var(--color-strand-games-shadow)]",
     cardShadow: "md:shadow-[4px_4px_0_var(--color-strand-games-shadow)]",
     featureShadow: "md:shadow-[6px_6px_0_var(--color-strand-games-shadow)]",
@@ -45,8 +50,8 @@ export const STRANDS: Strand[] = [
   },
 ];
 
-/** Which button the header presses for a path. A strand page or the archive is
- *  the page itself; a post presses its strand, passed in, without being it. */
+/** Which button the header marks for a path. A strand page or the archive is
+ *  the page itself; a post marks its strand, passed in, without being it. */
 export function currentStrand(
   pathname: string,
   postStrand: string | undefined,

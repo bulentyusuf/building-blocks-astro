@@ -37,7 +37,7 @@ interface Props {
   };
   /** A draft page: drafts feed the chrome too, and the exit button shows. */
   preview?: boolean;
-  /** A post page's strand, so the header presses its chip. */
+  /** A post page's strand, so the header tints its chip. */
   postStrand?: string;
 }
 
@@ -60,7 +60,7 @@ const cardImage = social?.image ?? {
 const square = cardImage.width === cardImage.height;
 
 const authors = await getAllAuthors(preview);
-// The route, without the file name a build gives it. A draft presses the chip
+// The route, without the file name a build gives it. A draft marks the chip
 // its published page would.
 const path =
   Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "") || "/";

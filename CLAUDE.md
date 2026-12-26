@@ -156,6 +156,8 @@ can. No UI framework ships to the browser.
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
   box or picture you only read has none. The logo is the one link without,
   and so is a post card on phones.
+- **The header's chip is solid and pressed on its own page only.** On a post it
+  is pale and raised: it shows the strand and still leads there.
 - **On phones, reading panels, covers, tables, the contents strip and post cards
   run edge to edge**: no side borders, no corners, `-mx-4` cancelling the gutter.
   Boxes are for thumbs, and the footer, which tops and tails the page with the

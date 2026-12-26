@@ -45,6 +45,11 @@
   --color-strand-films: #1f7a72;
   --color-strand-games: #1e3a8a;
   --color-on-strand: #faf5f1;
+  /* A post's own strand in the header, the same in both schemes: dark tints
+     vanish among the dark chips. */
+  --color-strand-blogging-pale: #f2d9d3;
+  --color-strand-films-pale: #d3e8e3;
+  --color-strand-games-pale: #dce4f6;
   --color-strand-blogging-shadow: #9e2238;
   --color-strand-films-shadow: #1f7a72;
   --color-strand-games-shadow: #1e3a8a;
