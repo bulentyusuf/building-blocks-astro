@@ -64,6 +64,7 @@ export const PAGE_IDS = [
   "main",
   "lightbox",
   "lightbox-caption",
+  "enlarge-sign",
   "cover-prompt",
 ];
 

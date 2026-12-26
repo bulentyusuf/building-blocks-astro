@@ -283,6 +283,26 @@ html:has(dialog:modal) {
   }
 }
 
+/* A phone table's edges, shaded while there is more to scroll to. The two card
+   coloured layers move with the table and cover the shade at each end. */
+@utility scroll-shade {
+  --shade: rgb(35 26 28 / 0.3);
+  @media (prefers-color-scheme: dark) {
+    --shade: rgb(0 0 0 / 0.75);
+  }
+  @media (width < 48rem) {
+    background:
+      linear-gradient(to right, var(--color-card) 50%, transparent) left / 5rem
+        100% no-repeat local,
+      linear-gradient(to left, var(--color-card) 50%, transparent) right / 5rem
+        100% no-repeat local,
+      linear-gradient(to right, var(--shade), transparent) left / 2.5rem 100%
+        no-repeat scroll,
+      linear-gradient(to left, var(--shade), transparent) right / 2.5rem 100%
+        no-repeat scroll;
+  }
+}
+
 @utility prose {
   /* The plugin measures in ch, which drifts with the body face. The measure
      lives on the column's parent, in rem, and nowhere else. */
