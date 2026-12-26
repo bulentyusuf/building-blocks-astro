@@ -4,7 +4,8 @@ import { renderRichText } from "../lib/rich-text";
 import type { Author } from "../lib/types";
 
 // One label and one panel, however many authors. Read, not pressed, so the
-// quiet edge. Out of the search index: identical on every post by an author.
+// quiet edge, and edge to edge on phones. Out of the search index: identical on
+// every post by an author.
 interface Props {
   authors: Author[];
 }
@@ -18,9 +19,9 @@ const authors = Astro.props.authors.filter((a) => a.bio);
     aria-label={authors.length > 1 ? "About the authors" : "About the author"}
   >
     <p class="mb-4 font-ui text-base font-bold text-brand-muted">Written by</p>
-    <div class="divide-y-2 divide-edge-quiet overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
+    <div class="-mx-4 divide-y-2 divide-edge-quiet border-y-2 border-edge-quiet bg-card md:mx-0 md:overflow-hidden md:rounded-container md:border-2">
       {authors.map((author) => (
-        <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center px-5 py-6 sm:grid-rows-[auto_1fr] sm:items-start sm:px-7">
+        <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center px-4 py-6 sm:grid-rows-[auto_1fr] sm:items-start md:px-7">
           {/* The gap is the portrait's margin, so no portrait leaves no gap. */}
           {author.picture?.url && (
             <ContentfulImage

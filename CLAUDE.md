@@ -155,6 +155,8 @@ can. No UI framework ships to the browser.
   tokens, the quiet edge (read) and the ink edge (pressed).
 - **A hard shadow means you can press it**, and pressing removes it. A panel,
   box or picture you only read has none. The logo is the one link without.
+- **On phones, reading panels run edge to edge**: no side
+  borders, no corners, `-mx-4` cancelling the gutter. Boxes are for thumbs.
 - **The dots light up under a mouse only**, never on touch or under reduced
   motion, and never behind text. The grid size in `DotGlow.astro` twins
   `global.css`.

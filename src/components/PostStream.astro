@@ -81,8 +81,9 @@ const cardAcross = (i: number) =>
 {older.length > 0 && (
   <section class="mt-16">
     <Label>Older posts</Label>
-    {/* A list panel: read, not pressed, so the quiet edge. */}
-    <ul class="overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
+    {/* A list panel: read, not pressed, so the quiet edge. Edge to edge on
+        phones, cancelling the page gutter. */}
+    <ul class="-mx-4 border-y-2 border-edge-quiet bg-card md:mx-0 md:overflow-hidden md:rounded-container md:border-2">
       {older.map((post) => (
         <PostRow
           post={post}

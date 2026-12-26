@@ -38,14 +38,15 @@ const title = `Archive | ${SITE_TITLE}`;
     {years.length === 0 ? (
       <p class="text-lg text-brand-muted">No posts yet.</p>
     ) : (
-      // Each year is a solid block, beside its list from lg.
+      // Each year is a solid block, beside its list from lg. On phones the
+      // two join into one band, edge to edge.
       <div class="space-y-10 lg:space-y-5">
         {years.map((year) => {
           const yearPosts = byYear.get(year)!;
           return (
-            <section class="grid items-start gap-3 lg:grid-cols-[11rem_1fr] lg:gap-5">
+            <section class="-mx-4 grid items-start md:mx-0 md:gap-3 lg:grid-cols-[11rem_1fr] lg:gap-5">
               {/* The year is the page's spine; the count a muted label. */}
-              <h2 class="flex items-baseline gap-4 rounded-container bg-block px-5 py-5 text-on-strand sm:px-7 lg:block lg:px-6">
+              <h2 class="flex items-baseline gap-4 bg-block px-4 py-5 text-on-strand md:rounded-container md:px-7 lg:block lg:px-6">
                 <span class="text-4xl leading-none font-[800] tracking-[-0.02em] tabular-nums md:text-5xl lg:text-[3.25rem]">
                   {year}
                 </span>
@@ -53,7 +54,7 @@ const title = `Archive | ${SITE_TITLE}`;
                   {`${yearPosts.length} ${yearPosts.length === 1 ? "post" : "posts"}`}
                 </span>
               </h2>
-              <ul class="overflow-hidden rounded-container border-2 border-edge-quiet bg-card">
+              <ul class="border-b-2 border-edge-quiet bg-card md:overflow-hidden md:rounded-container md:border-2">
                 {yearPosts.map((post) => (
                   <PostRow
                     post={post}
