@@ -8,7 +8,7 @@ import Lightbox from "./Lightbox.astro";
 import PostCard from "./PostCard.astro";
 import TableOfContents from "./TableOfContents.astro";
 import TagPill from "./TagPill.astro";
-import UpdatedStamp from "./UpdatedStamp.astro";
+import UpdatedDate from "./UpdatedDate.astro";
 import { postAuthors } from "../lib/authors";
 import { GERMAN_LOCALE, SITE_AUTHOR, SITE_URL } from "../lib/constants";
 import { coverAltText } from "../lib/cover-image";
@@ -139,17 +139,28 @@ const indexed = german
     <div class="mt-7">
       <Avatar authors={authors}>
         <time
-          slot="date"
           datetime={post.date}
           lang={lang}
-          class="text-sm tabular-nums text-brand-muted md:text-base"
+          class="col-start-2 text-sm tabular-nums text-brand-muted md:text-base"
         >
           {formatLongDate(post.date, german)}
         </time>
         {showUpdated && (
-          <UpdatedStamp date={post.updatedDate!} german={german} />
+          <span class="col-start-2 leading-none md:-ml-1.5">
+            <span
+              aria-hidden="true"
+              class="mr-2.5 hidden text-brand-muted md:inline"
+            >
+              ·
+            </span>
+            <UpdatedDate date={post.updatedDate!} german={german} />
+          </span>
         )}
-        {languageLink && <LanguageLink {...languageLink} />}
+        {languageLink && (
+          <div class="col-start-2">
+            <LanguageLink {...languageLink} />
+          </div>
+        )}
       </Avatar>
     </div>
   </header>

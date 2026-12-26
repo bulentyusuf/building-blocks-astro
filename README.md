@@ -327,7 +327,7 @@ you deploy.
   space with no fallback, then fill in the post's German title, excerpt and
   body. Another language is more than a constant change: German words are
   written into the code, for example in `src/components/PostView.astro` and
-  `src/components/UpdatedStamp.astro`.
+  `src/components/UpdatedDate.astro`.
 - **Security headers (careful).** All of them are in
   `src/lib/security-headers.ts`. Two relaxations are load-bearing.
   WebAssembly is allowed on `/search` and `/pagefind/*` only, because search
