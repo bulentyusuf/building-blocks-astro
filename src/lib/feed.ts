@@ -5,18 +5,25 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "./constants";
+import { postTags } from "./tags";
 import type { ListPost } from "./types";
 import { escapeXml } from "./xml";
 
 // The RSS feed, English posts only. Every author gets a <dc:creator>, and no
 // item carries an <author>, which would have to publish an email address.
+// Each tag is a <category>.
 export function feedXml(posts: ListPost[]): string {
   const items = posts
     .map((post) => {
       const url = escapeXml(`${SITE_URL}/posts/${post.slug}`);
-      const creators = postAuthors(post)
-        .map((a) => `<dc:creator>${escapeXml(a.name)}</dc:creator>`)
-        .join("\n      ");
+      const extras = [
+        ...postAuthors(post).map(
+          (a) => `<dc:creator>${escapeXml(a.name)}</dc:creator>`,
+        ),
+        ...postTags(post).map(
+          (t) => `<category>${escapeXml(t.name)}</category>`,
+        ),
+      ].join("\n      ");
       return `
     <item>
       <title>${escapeXml(post.title)}</title>
@@ -24,7 +31,7 @@ export function feedXml(posts: ListPost[]): string {
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
       <description>${escapeXml(post.excerpt || "")}</description>
-      ${creators ? `${creators}\n      ` : ""}
+      ${extras ? `${extras}\n      ` : ""}
     </item>`;
     })
     .join("");

@@ -85,7 +85,8 @@ dc|creator {
 
 channel > link,
 language,
-guid {
+guid,
+category {
   display: none;
 }
 
