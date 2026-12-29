@@ -124,16 +124,11 @@ export function staticHeadersFile({
       `  ${CSP}: ${contentSecurityPolicy({ wasm: true, analytics })}`,
     ].join("\n"),
   );
-  // These have no file extension for the host to read a type from.
+  // The cards have no file extension for the host to read a type from.
   const cards = block("/posts/:slug/opengraph-image", {
     "Content-Type": "image/jpeg",
   });
-  const blueskyHandle = block("/.well-known/atproto-did", {
-    "Content-Type": "text/plain",
-  });
-  return (
-    [block("/*", base), ...relaxed, cards, blueskyHandle].join("\n\n") + "\n"
-  );
+  return [block("/*", base), ...relaxed, cards].join("\n\n") + "\n";
 }
 
 /** Only the exact word opens the site to crawlers, so a typo fails closed. */

@@ -281,9 +281,6 @@ you deploy.
   from `src/components/Footer.astro`.
 - **Mastodon (optional).** `MASTODON_URL` in `src/lib/constants.ts` is the
   profile the site vouches for. Set it to yours, or to an empty string.
-- **Bluesky handle (optional).** `public/.well-known/atproto-did` lets the
-  original author use the domain as a Bluesky handle. Put your own account's
-  DID in it, or delete it.
 - **Analytics (optional).** The template ships with none. To use Cloudflare
   Web Analytics, set the build variable `ANALYTICS_TOKEN`, see
   [Indexing](#indexing). To use something else, add its script to
