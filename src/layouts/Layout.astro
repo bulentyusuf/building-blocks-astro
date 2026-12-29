@@ -10,6 +10,7 @@ import { getAllAuthors } from "../lib/api";
 import {
   DEFAULT_LOCALE,
   DEFAULT_OG_LOCALE,
+  MASTODON_URL,
   SITE_DESCRIPTION,
   SITE_TITLE,
   SITE_URL,
@@ -102,6 +103,7 @@ const strand = currentStrand(
       type="application/rss+xml"
       href={`${SITE_URL}/feed.xml`}
     />
+    {MASTODON_URL && <link rel="me" href={MASTODON_URL} />}
     <slot name="social">
       <meta property="og:title" content={social?.title ?? SITE_TITLE} />
       <meta

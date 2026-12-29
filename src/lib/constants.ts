@@ -18,6 +18,9 @@ export const SITE_AUTHOR = "Bulent Yusuf";
 export const SITE_REPO_URL =
   "https://github.com/bulentyusuf/building-blocks-astro";
 
+/** Proves the site is yours on your Mastodon profile. Empty means no link. */
+export const MASTODON_URL = "https://mastodon.social/@bulent";
+
 // Must match the GraphQL limit and the Contentful validation, or a fourth
 // author silently vanishes.
 export const MAX_AUTHORS = 3;

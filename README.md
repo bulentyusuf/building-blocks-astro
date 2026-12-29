@@ -279,6 +279,8 @@ you deploy.
 - **Repository link.** `SITE_REPO_URL` in `src/lib/constants.ts` is the
   footer's "Fork on GitHub" link. Point it at your fork, or remove the link
   from `src/components/Footer.astro`.
+- **Mastodon (optional).** `MASTODON_URL` in `src/lib/constants.ts` is the
+  profile the site vouches for. Set it to yours, or to an empty string.
 - **Analytics (optional).** The template ships with none. To use Cloudflare
   Web Analytics, set the build variable `ANALYTICS_TOKEN`, see
   [Indexing](#indexing). To use something else, add its script to
