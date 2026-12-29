@@ -33,6 +33,17 @@ describe("the feed", () => {
     expect(xml).not.toContain("<author>");
   });
 
+  it("lists every tag as a category, escaped", () => {
+    const xml = feedXml([
+      post("a", {
+        tagsCollection: {
+          items: [{ name: "Security & Privacy", slug: "security-privacy" }],
+        },
+      }),
+    ]);
+    expect(xml).toContain("<category>Security &amp; Privacy</category>");
+  });
+
   it("escapes what a title or excerpt may hold", () => {
     const xml = feedXml([
       post("a", { title: "Q&A <b>", excerpt: 'It\'s "x"' }),
