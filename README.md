@@ -126,7 +126,7 @@ Then fill in `.env`. It is ignored by git, so nothing in it is committed.
 | `CONTENTFUL_ACCESS_TOKEN`         | The Content Delivery API token, on the same page. It reads published content                                                                            |
 | `CONTENTFUL_PREVIEW_ACCESS_TOKEN` | The Content Preview API token, on the same page. It reads drafts, for [draft previews](#draft-previews)                                                 |
 | `CONTENTFUL_PREVIEW_SECRET`       | Any long random string you make up. It guards draft previews                                                                                            |
-| `CONTENTFUL_WEBHOOK_SECRET`       | Another long random string. It is only used by [instant publishing](#instant-publishing), but Cloudflare refuses a deploy without it, so set one now    |
+| `CONTENTFUL_WEBHOOK_SECRET`       | Another long random string. It is only used by [instant publishing](#instant-publishing), but set one now, see [Secrets](#secrets)                      |
 | `SITE_URL`                        | Your site's address, such as `https://example.com`. Leave it empty locally. Required in production: a build with `ALLOW_INDEXING=true` stops without it |
 | `ALLOW_INDEXING`                  | Leave empty locally. See step 7                                                                                                                         |
 | `ANALYTICS_TOKEN`                 | Optional. Leave empty. See [Indexing](#indexing)                                                                                                        |
