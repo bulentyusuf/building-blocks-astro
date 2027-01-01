@@ -303,7 +303,7 @@ describe("with the route cache on", () => {
   });
 });
 
-describe("a page's file name, with the route cache on", () => {
+describe("a page's other addresses, with the route cache on", () => {
   const ask = async (path: string, routeCache = true) => {
     const render = vi.fn(async () => new Response("rendered"));
     const response = await respond(
@@ -329,6 +329,30 @@ describe("a page's file name, with the route cache on", () => {
       expect(response.headers.get("Cache-Control"), path).toBe(
         "private, no-store",
       );
+    }
+  });
+
+  it("drops a query the same way, so a page is held once", async () => {
+    for (const [path, clean] of [
+      ["/?utm_source=x", "/"],
+      ["/posts/a?fbclid=1&b=2", "/posts/a"],
+    ]) {
+      const { render, response } = await ask(path);
+      expect(response.status, path).toBe(307);
+      expect(response.headers.get("Location"), path).toBe(clean);
+      expect(render, path).not.toHaveBeenCalled();
+    }
+  });
+
+  it("leaves the query on a draft, an endpoint and with the cache off", async () => {
+    for (const [path, routeCache] of [
+      ["/preview/posts/a?x=1", true],
+      ["/api/draft?secret=s&slug=a", true],
+      ["/_image?href=a", true],
+      ["/posts/a?x=1", false],
+    ] as const) {
+      const { render } = await ask(path, routeCache);
+      expect(render, path).toHaveBeenCalledOnce();
     }
   });
 

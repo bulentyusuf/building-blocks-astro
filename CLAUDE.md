@@ -35,6 +35,8 @@ can. No UI framework ships to the browser.
   the page's frontmatter: a component can run after the response has begun.
 - **A cached page is tagged with the id of everything it shows**, through
   `src/lib/cache-tags.ts`. A query feeding a cached page selects `sys { id }`.
+- **A cached page has one address.** The Worker redirects a query or a file
+  name to the clean one, so no on-demand page may read a query.
 - **The purge endpoint purges by tag only.** One webhook event, one purge
   call. Never `purgeEverything`: a deploy is what empties the cache.
 - **A built page must never shadow an on-demand route.** The static host
