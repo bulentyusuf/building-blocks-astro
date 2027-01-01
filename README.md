@@ -425,7 +425,8 @@ cache. A publish does two things at once:
 
 Each cached page is tagged with the id of every entry and image it shows, so
 a change drops only the pages it reaches. The scheme is in
-`src/lib/cache-tags.ts`.
+`src/lib/cache-tags.ts`. A page is held once: an address with a query, such as
+a tracking link's `?utm_source=`, is sent to the address without it.
 
 #### Turning it on
 

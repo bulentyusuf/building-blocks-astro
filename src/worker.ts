@@ -13,8 +13,9 @@ type Handle = typeof handle;
 const EDGE_CACHE = "Cloudflare-CDN-Cache-Control";
 const CACHE_TAG = "Cache-Tag";
 
-// Never held, whatever a route asks for: drafts and the endpoints.
-const PRIVATE_PATHS = [`${PREVIEW_PATH}/`, "/api/"];
+// Never held, whatever a route asks for: drafts and the endpoints, the
+// adapter's own image one among them.
+const PRIVATE_PATHS = [`${PREVIEW_PATH}/`, "/api/", "/_image"];
 
 const isPrivate = (url: URL) =>
   PRIVATE_PATHS.some((path) => url.pathname.startsWith(path));
@@ -52,11 +53,15 @@ export async function respond(
     url.pathname.endsWith("/index.html");
   // The static host sends a page's file name to its clean address. A page
   // rendered on request has no file, and the router would render it a second
-  // time under that name, so the Worker sends the same redirect.
-  const named = routeCache && !isPrivate(url) && FILE_NAME.test(url.pathname);
+  // time under that name, so the Worker sends the same redirect. No page reads
+  // a query, and the cache would hold a copy for each, so one goes the same way.
+  const moved =
+    routeCache &&
+    !isPrivate(url) &&
+    (FILE_NAME.test(url.pathname) || url.search !== "");
   const response = broken
     ? new Response("Not found", { status: 404 })
-    : named
+    : moved
       ? new Response(null, {
           status: 307,
           headers: { Location: url.pathname.replace(FILE_NAME, "") || "/" },
