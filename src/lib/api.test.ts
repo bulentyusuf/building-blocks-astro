@@ -174,6 +174,32 @@ describe("fetchGraphQL", () => {
     expect(warn).toHaveBeenCalledOnce();
   });
 
+  it("fails when an error nulls the whole collection", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errors = [{ message: "INTERNAL_SERVER_ERROR" }];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(ok({ data: { authorCollection: null }, errors })),
+    );
+
+    await expect(getAllAuthors(false)).rejects.toThrow(/no authorCollection/);
+  });
+
+  it("reads a collection in a locale the space lacks as empty", async () => {
+    vi.spyOn(console, "info").mockImplementation(() => {});
+    const errors = [{ extensions: { contentful: { code: "UNKNOWN_LOCALE" } } }];
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(ok({ data: { authorCollection: null }, errors })),
+    );
+
+    await expect(getAllAuthors(false)).resolves.toEqual([]);
+  });
+
   it("notes rather than warns when the space lacks a requested locale", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const info = vi.spyOn(console, "info").mockImplementation(() => {});

@@ -362,7 +362,8 @@ async function fetchAllCollectionItems<T>(
 
   for (let skip = 0; ; skip += COLLECTION_PAGE_SIZE) {
     const response = await fetchGraphQL<{
-      data?: Record<string, { total?: number; items?: T[] } | undefined>;
+      data?: Record<string, { total?: number; items?: T[] } | null | undefined>;
+      errors?: unknown[];
     }>(query, preview, {
       ...variables,
       limit: COLLECTION_PAGE_SIZE,
@@ -370,6 +371,13 @@ async function fetchAllCollectionItems<T>(
     });
 
     const page = response?.data?.[collection];
+    // Nulled by an error is a failure, not an empty list, or the route cache
+    // would hold a page with no posts. A locale the space lacks is truly empty.
+    if (!page && response.errors?.some((error) => !isUnknownLocale(error))) {
+      throw new Error(
+        `Contentful GraphQL returned no ${collection}: ${JSON.stringify(response.errors)}`,
+      );
+    }
     const batch = page?.items ?? [];
     items.push(...batch);
 
