@@ -356,9 +356,16 @@ html:has(dialog:modal) {
     transparent
   );
 
+  /* A link's line is faint until hovered, never absent: the crimson is too
+     close to the ink to mark a link alone. Touch keeps it at full strength. */
   @media (hover: hover) {
+    & a {
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    }
+
     & a:hover {
-      text-decoration-thickness: 3px;
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
     }
   }
 
