@@ -51,7 +51,7 @@
   /* The raised surface of a card or chip. */
   --color-card: #ffffff;
   /* The archive button: a gold shadow, and butter once pressed. */
-  --color-archive: #fff0b3;
+  --color-archive: #fff6d1;
   --color-archive-shadow: #f2c14e;
   /* The quiet edge on things you read rather than press. Ink means pressable. */
   --color-edge-quiet: #c9b5a7;
@@ -73,7 +73,7 @@
   --color-prompt-label: #f2c14e;
   /* A callout: pale yellow in every strand, grey with a yellow label in dark
      mode. No ink edge, which means pressable. */
-  --color-callout: #fff0b3;
+  --color-callout: #fff6d1;
   --color-callout-label: #241b1d;
   --color-callout-link: #241b1d;
   /* A glossary note by its word. The edge shows in dark mode only. */
