@@ -289,7 +289,7 @@ export function renderRichText({
                 // Contentful puts header cells only in the first row, so
                 // scope=col is right.
                 if (cell.nodeType === BLOCKS.TABLE_HEADER_CELL) {
-                  return `<th scope="col"${flag} class="border-b border-table-edge bg-table-header px-3 py-3 text-start font-semibold data-numeric:text-end max-md:p-2 max-md:align-bottom max-md:first:pl-4${headNarrow}">${next(cell.content)}</th>`;
+                  return `<th scope="col"${flag} class="border-b border-table-edge bg-table-header px-3 py-3 text-start font-semibold data-numeric:text-end align-bottom max-md:p-2 max-md:first:pl-4${headNarrow}">${next(cell.content)}</th>`;
                 }
                 return `<td${flag} class="px-3 py-3 text-start align-top max-md:p-2 max-md:first:pl-4 data-numeric:text-end data-numeric:tabular-nums${narrow}">${next(cell.content)}</td>`;
               })
@@ -301,8 +301,9 @@ export function renderRichText({
         // A focusable, named scroll region: Contentful gives no column hints
         // to reflow from. Two wrappers, because one element cannot both clip
         // to the radius and scroll. On phones it runs edge to edge in smaller
-        // type, and an edge is shaded while there is more past it.
-        return `<div class="not-prose my-8 overflow-hidden rounded-content border border-table-edge max-md:-mx-4 max-md:rounded-none max-md:border-x-0"><div class="scroll-shade overflow-x-auto" tabindex="0" role="region" aria-label="Table ${position}"><table class="w-full border-collapse text-[0.9em] max-md:text-[0.82em] max-md:leading-snug"><tbody>${rows}</tbody></table></div></div>`;
+        // type, and an edge is shaded while there is more past it. A path in a
+        // cell stays whole, or its slash is left behind on the line above.
+        return `<div class="not-prose my-8 overflow-hidden rounded-content border border-table-edge max-md:-mx-4 max-md:rounded-none max-md:border-x-0"><div class="scroll-shade overflow-x-auto" tabindex="0" role="region" aria-label="Table ${position}"><table class="w-full border-collapse text-[0.9em] [&_td_code]:whitespace-nowrap max-md:text-[0.82em] max-md:leading-snug"><tbody>${rows}</tbody></table></div></div>`;
       },
       [BLOCKS.EMBEDDED_ASSET]: (node) => {
         const id = node.data.target.sys.id;
