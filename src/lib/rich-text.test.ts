@@ -221,7 +221,7 @@ describe("glossary terms", () => {
       terms: [term],
     });
     expect(html).toMatch(
-      /^<p>A <button type="button" popovertarget="term-1"[^>]*>cached<\/button><span popover id="term-1" data-pagefind-ignore[^>]*><b>Cache<\/b> A &lt;saved&gt; copy\.<\/span> page\.<\/p>$/,
+      /^<p>A <button type="button" popovertarget="term-1"[^>]*>cached<\/button><span popover id="term-1" data-pagefind-ignore[^>]*><b>Cache<\/b> A &lt;saved&gt; copy\.<button type="button" popovertarget="term-1" popovertargetaction="hide" aria-label="Close"[^>]*><\/button><\/span> page\.<\/p>$/,
     );
   });
 

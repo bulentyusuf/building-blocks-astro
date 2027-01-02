@@ -345,7 +345,7 @@ export function renderRichText({
         if (!entry?.term || !entry.definition) return word;
         const id = `term-${++termIndex}`;
         // A native popover needs no script, and spans sit inside a paragraph.
-        return `<button type="button"${attributes({ popovertarget: id })} class="term">${word}</button><span popover${attributes({ id })} data-pagefind-ignore class="term-note"><b>${escapeHtml(entry.term)}</b> ${escapeHtml(entry.definition)}</span>`;
+        return `<button type="button"${attributes({ popovertarget: id })} class="term">${word}</button><span popover${attributes({ id })} data-pagefind-ignore class="term-note"><b>${escapeHtml(entry.term)}</b> ${escapeHtml(entry.definition)}<button type="button"${attributes({ popovertarget: id })} popovertargetaction="hide" aria-label="Close" class="term-close"></button></span>`;
       },
       [INLINES.RESOURCE_HYPERLINK]: (node, next) => next(node.content),
       // The one hyperlink renderer for every rich-text field.

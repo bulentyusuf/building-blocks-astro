@@ -456,12 +456,18 @@ html:has(dialog:modal) {
     }
   }
 
-  /* On phones, a sheet at the foot of a dimmed page. A popover's backdrop lets
-     taps through, so the page under it is switched off by hand. */
+  .term-close {
+    display: none;
+  }
+
+  /* On phones, a sheet at the foot of a dimmed page. A backdrop lets taps
+     through to the links under it, and older iPhones do not close a popover
+     from outside, so an unseen button fills the screen behind the words. */
   @media (width < 48rem) {
     .term-note {
       position-area: none;
       inset: auto 0 0;
+      overflow: visible;
       margin: 0;
       width: auto;
       max-width: none;
@@ -482,8 +488,11 @@ html:has(dialog:modal) {
       background: rgb(0 0 0 / 0.35);
     }
 
-    body:has(.term-note:popover-open) :is(a, button, summary) {
-      pointer-events: none;
+    .term-close {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
     }
   }
 }
