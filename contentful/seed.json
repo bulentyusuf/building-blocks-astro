@@ -339,6 +339,28 @@
     },
     {
       "sys": {
+        "id": "term-rich-text",
+        "type": "Entry",
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "glossaryTerm"
+          }
+        },
+        "publishedVersion": 1
+      },
+      "fields": {
+        "term": {
+          "en-US": "Rich text"
+        },
+        "definition": {
+          "en-US": "Text that carries its own formatting, like bold, links and lists."
+        }
+      }
+    },
+    {
+      "sys": {
         "id": "post-first",
         "type": "Entry",
         "contentType": {
@@ -425,7 +447,33 @@
                   },
                   {
                     "nodeType": "text",
-                    "value": ", and an aside (in parentheses, the way this site does them). ",
+                    "value": ", an aside (in parentheses, the way this site does them), and some ",
+                    "marks": [],
+                    "data": {}
+                  },
+                  {
+                    "nodeType": "entry-hyperlink",
+                    "data": {
+                      "target": {
+                        "sys": {
+                          "type": "Link",
+                          "linkType": "Entry",
+                          "id": "term-rich-text"
+                        }
+                      }
+                    },
+                    "content": [
+                      {
+                        "nodeType": "text",
+                        "value": "rich text",
+                        "marks": [],
+                        "data": {}
+                      }
+                    ]
+                  },
+                  {
+                    "nodeType": "text",
+                    "value": " with a glossary note behind it. ",
                     "marks": [],
                     "data": {}
                   },

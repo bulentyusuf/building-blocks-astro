@@ -227,6 +227,8 @@ export function renderRichText({
   // A scroll region's name is its position, never a summary of its contents.
   let tableIndex = 0;
   let codeBlockIndex = 0;
+  // Counted, not named by entry: a post can explain one term twice.
+  let termIndex = 0;
 
   // The post title is the only h1, so body h1s become h2s. H3 to H6 keep their
   // levels and stay out of the contents list.
@@ -333,7 +335,18 @@ export function renderRichText({
       [INLINES.EMBEDDED_ENTRY]: () => "",
       [INLINES.EMBEDDED_RESOURCE]: () => "",
       [INLINES.ASSET_HYPERLINK]: (node, next) => next(node.content),
-      [INLINES.ENTRY_HYPERLINK]: (node, next) => next(node.content),
+      // A linked glossary term. An unpublished one, or a link to any other
+      // entry, leaves the word as plain text.
+      [INLINES.ENTRY_HYPERLINK]: (node, next) => {
+        const word = next(node.content);
+        const entry = content.links.entries?.hyperlink
+          ?.filter(present)
+          .find((e) => e.sys.id === node.data.target.sys.id);
+        if (!entry?.term || !entry.definition) return word;
+        const id = `term-${++termIndex}`;
+        // A native popover needs no script, and spans sit inside a paragraph.
+        return `<button type="button"${attributes({ popovertarget: id })} class="term">${word}</button><span popover${attributes({ id })} data-pagefind-ignore class="term-note"><b>${escapeHtml(entry.term)}</b> ${escapeHtml(entry.definition)}</span>`;
+      },
       [INLINES.RESOURCE_HYPERLINK]: (node, next) => next(node.content),
       // The one hyperlink renderer for every rich-text field.
       [INLINES.HYPERLINK]: (node, next) => {

@@ -57,10 +57,10 @@ const doc = (...content: unknown[]) =>
 const content = (
   json: Document,
   assets: Asset[] = [],
-  entries: EntryLink["block"] = [],
+  entries: EntryLink = { block: [] },
 ): Content => ({
   json,
-  links: { assets: { block: assets }, entries: { block: entries } },
+  links: { assets: { block: assets }, entries },
 });
 
 const FILLER =
@@ -206,6 +206,14 @@ const ENTRIES: EntryLink["block"] = [
   },
 ];
 
+const TERMS: EntryLink["hyperlink"] = [
+  {
+    sys: { id: "term-cache" },
+    term: "Cache",
+    definition: "A saved copy, kept so the same thing isn't fetched again.",
+  },
+];
+
 const body = (german: boolean) =>
   doc(
     p(
@@ -214,6 +222,11 @@ const body = (german: boolean) =>
       text(german ? " und einem " : " link and an "),
       link("/archive", german ? "internen" : "internal"),
       text(german ? " Link. " : " one. "),
+      {
+        ...embed("entry-hyperlink", "term-cache"),
+        content: [text("Cache")],
+      },
+      text(". "),
       text(FILLER),
     ),
     h2(german ? "Was ist ein Baustein?" : "What is a building block?"),
@@ -268,7 +281,7 @@ const fullPost = (german: boolean): Post => ({
     excerpt: "Alles Wissenswerte über den ersten Beitrag, in einem Satz.",
   }),
   updatedDate: "2026-03-09T00:00:00.000Z",
-  content: content(body(german), ASSETS, ENTRIES),
+  content: content(body(german), ASSETS, { block: ENTRIES, hyperlink: TERMS }),
   authorsCollection: { items: [BULENT, YETI] },
 });
 

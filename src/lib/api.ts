@@ -4,6 +4,7 @@ import { relatedPosts } from "./related";
 import { MAX_AUTHORS, GERMAN_LOCALE, DEFAULT_LOCALE } from "./constants";
 import { present } from "./links";
 import type {
+  EntryLink,
   Post,
   PostCollectionResponse,
   ListPost,
@@ -87,6 +88,16 @@ const POST_GRAPHQL_FIELDS = `
             body {
               json
             }
+          }
+        }
+        hyperlink {
+          sys {
+            id
+          }
+          __typename
+          ... on GlossaryTerm {
+            term
+            definition
           }
         }
       }
@@ -528,6 +539,7 @@ export const getGermanPostAndMorePosts = memoise(
                       label?: string | null;
                       body?: { json: Post["content"]["json"] } | null;
                     } | null)[];
+                    hyperlink?: EntryLink["hyperlink"];
                   };
                 };
               } | null;
@@ -542,7 +554,8 @@ export const getGermanPostAndMorePosts = memoise(
             excerpt
             content {
               json
-              # Text only: callouts, and an embed's alt and caption. Never a
+              # Text only: callouts, glossary terms, and an embed's alt and
+              # caption. Never a
               # file or image field, which has no German and comes back null.
               links {
                 assets {
@@ -565,6 +578,16 @@ export const getGermanPostAndMorePosts = memoise(
                       body {
                         json
                       }
+                    }
+                  }
+                  hyperlink {
+                    sys {
+                      id
+                    }
+                    __typename
+                    ... on GlossaryTerm {
+                      term
+                      definition
                     }
                   }
                 }
@@ -637,7 +660,11 @@ export const getGermanPostAndMorePosts = memoise(
           ...links,
           assets: { ...links.assets, block },
           ...(links.entries && {
-            entries: { ...links.entries, block: entryBlock ?? [] },
+            entries: {
+              block: entryBlock ?? [],
+              // German alone: a term without a German definition stays a word.
+              hyperlink: german.content.links?.entries?.hyperlink ?? [],
+            },
           }),
         },
       },

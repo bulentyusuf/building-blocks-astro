@@ -76,6 +76,13 @@ describe("getGermanPostAndMorePosts", () => {
               links: {
                 assets: { block: [{ sys: { id: "img" } }] },
                 entries: {
+                  hyperlink: [
+                    {
+                      sys: { id: "t2" },
+                      term: "Slug",
+                      definition: "The last part of an address.",
+                    },
+                  ],
                   block: [
                     {
                       __typename: "Callout",
@@ -287,5 +294,26 @@ describe("getGermanPostAndMorePosts", () => {
     // Known-bad control: the untranslated callout keeps its English text.
     expect(c2.label).toBe("Another word");
     expect(c2.lang).toBe("en-GB");
+  });
+
+  it("explains a term in German or not at all, never in English", async () => {
+    const terms = [
+      { sys: { id: "t1" }, term: "Cache", definition: "Eine Kopie." },
+      { sys: { id: "t2" }, term: null, definition: null },
+    ];
+    vi.stubGlobal(
+      "fetch",
+      respond({
+        title: "Titel",
+        excerpt: "Auszug",
+        content: {
+          json: { nodeType: "document", content: [] },
+          links: { entries: { block: [], hyperlink: terms } },
+        },
+      }),
+    );
+
+    const { post } = await getGermanPostAndMorePosts("f-post", false);
+    expect(post!.content.links.entries!.hyperlink).toEqual(terms);
   });
 });
