@@ -356,6 +356,12 @@ html:has(dialog:modal) {
     transparent
   );
 
+  @media (hover: hover) {
+    & a:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
   /* The plugin's heading rule outranks the base-layer one, so the weight is
      restated here. It must track that rule: both are the same heading. */
   & :where(h1, h2, h3):not(:where([class~="not-prose"] *)) {
@@ -379,23 +385,24 @@ html:has(dialog:modal) {
   }
 }
 
-/* A word with a glossary note: dotted, since a solid underline is a link. */
+/* A word with a glossary note: dotted, since a solid underline is a link, and
+   ink, since red, blue and green are how software marks a mistake. */
 @layer components {
   .term {
     font: inherit;
     color: inherit;
     cursor: pointer;
-    text-decoration: underline dotted var(--color-brand-crimson) 2px;
+    text-decoration: underline dotted currentColor 2px;
     text-underline-offset: 0.22em;
   }
 
   .term:has(+ :popover-open) {
-    color: var(--color-brand-crimson);
+    text-decoration: underline currentColor 2px;
   }
 
   @media (hover: hover) {
     .term:hover {
-      color: var(--color-brand-crimson);
+      text-decoration: underline currentColor 2px;
     }
   }
 
