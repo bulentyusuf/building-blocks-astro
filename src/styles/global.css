@@ -386,13 +386,13 @@ html:has(dialog:modal) {
 }
 
 /* A word with a glossary note: dotted, since a solid underline is a link, and
-   grey, since red dots are how a spellchecker marks a typo. */
+   ink, since red, blue and green are how software marks a mistake. */
 @layer components {
   .term {
     font: inherit;
     color: inherit;
     cursor: pointer;
-    text-decoration: underline dotted var(--color-brand-muted) 2px;
+    text-decoration: underline dotted currentColor 2px;
     text-underline-offset: 0.22em;
   }
 
