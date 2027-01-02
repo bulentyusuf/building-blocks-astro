@@ -38,15 +38,20 @@ function render(
   {
     assets = [],
     entries = [],
+    terms = [],
     ...options
   }: {
     assets?: (Asset | null)[];
     entries?: EntryLink["block"];
+    terms?: EntryLink["hyperlink"];
   } & Partial<Parameters<typeof renderRichText>[0]> = {},
 ) {
   const content: Content = {
     json,
-    links: { assets: { block: assets }, entries: { block: entries } },
+    links: {
+      assets: { block: assets },
+      entries: { block: entries, hyperlink: terms },
+    },
   };
   return renderRichText({
     content,
@@ -197,6 +202,50 @@ describe("inline embeds", () => {
       ),
     );
     expect(html).toBe("<p>Before  after</p>");
+  });
+});
+
+describe("glossary terms", () => {
+  const word = (value: string, id = "t1") => ({
+    ...embed("entry-hyperlink", id),
+    content: [text(value)],
+  });
+  const term = {
+    sys: { id: "t1" },
+    term: "Cache",
+    definition: "A <saved> copy.",
+  };
+
+  it("opens a definition from the word, out of the search index", () => {
+    const html = render(doc(p(text("A "), word("cached"), text(" page."))), {
+      terms: [term],
+    });
+    expect(html).toMatch(
+      /^<p>A <button type="button" popovertarget="term-1"[^>]*>cached<\/button><span popover id="term-1" data-pagefind-ignore[^>]*><b>Cache<\/b> A &lt;saved&gt; copy\.<\/span> page\.<\/p>$/,
+    );
+  });
+
+  it("gives a term explained twice two boxes, each with its own id", () => {
+    const html = render(doc(p(word("cache")), p(word("caches"))), {
+      terms: [term],
+    });
+    expect([...html.matchAll(/ id="(term-\d)"/g)].map((m) => m[1])).toEqual([
+      "term-1",
+      "term-2",
+    ]);
+    expect(html).toContain('popovertarget="term-2"');
+  });
+
+  it("leaves a plain word when there is nothing to open", () => {
+    const body = doc(p(word("cache")));
+    for (const terms of [
+      // Unpublished, untranslated, and a link to some other kind of entry.
+      [null],
+      [{ ...term, definition: null }],
+      [{ sys: { id: "t1" } }],
+    ]) {
+      expect(render(body, { terms })).toBe("<p>cache</p>");
+    }
   });
 });
 

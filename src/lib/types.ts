@@ -59,9 +59,19 @@ export interface Callout {
   lang?: string;
 }
 
+// A word explained in place. Any other type linked from rich text arrives
+// without these fields, and so does a term with no German.
+export interface GlossaryTerm {
+  sys: { id: string };
+  term?: string | null;
+  definition?: string | null;
+}
+
 export interface EntryLink {
   // Block embeds sit between paragraphs.
   block: (CodeBlock | PromptBlock | Callout | null)[];
+  // Entries linked from words in the text. Posts only.
+  hyperlink?: (GlossaryTerm | null)[];
 }
 
 export interface Content {

@@ -179,6 +179,9 @@ can. No UI framework ships to the browser.
 - **One scroll offset, `scroll-padding-top` on `html`.** Never `scroll-mt-*`.
 - **There are no sidenotes.** A callout is the only boxed aside. Inline embeds
   render nothing.
+- **A glossary note is a native popover with no script**, opened from a word
+  linked to a Glossary Term entry. Words are never marked automatically: the same
+  word means other things in other posts.
 - **Terminal code wraps, other code scrolls.** Commands get retyped on another
   machine, so none may be cut off.
 - **Write whole class strings.** A class glued to `${...}` is never generated.

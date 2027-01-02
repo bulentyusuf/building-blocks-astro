@@ -63,6 +63,7 @@ const post: Post = {
           },
           null,
         ],
+        hyperlink: [id("term1"), null],
       },
     },
   },
@@ -97,6 +98,7 @@ describe("a post page", () => {
       "author1",
       "code1",
       "prompt1",
+      "term1",
       // The footer's authors, and a related card's post.
       "author2",
       "post2",

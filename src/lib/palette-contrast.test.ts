@@ -98,6 +98,11 @@ describe.each(SCHEMES)("in the %s scheme", (scheme) => {
     );
     expect(contrast(parse("#ffffff"), ground)).toBeGreaterThan(AAA);
   });
+
+  it("white text clears AAA on a glossary note", () => {
+    const ground = token("--color-term-note", scheme);
+    expect(contrast(parse("#ffffff"), ground)).toBeGreaterThan(AAA);
+  });
 });
 
 it("would catch a colour that falls short", () => {

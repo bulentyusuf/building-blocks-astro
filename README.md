@@ -10,7 +10,7 @@ With `ROUTE_CACHE=true` the pages that show posts are rendered on request and
 held in Cloudflare's cache instead, so a publish shows within seconds. See
 [Publishing](#publishing).
 
-The content model is deliberately compact: a Post type backed by Author, Category and Tag, with a Code Block type for embedded snippets, a Prompt Block type for publishing the image prompt behind a cover, and a Callout type for boxed asides. There's also a Page type for standalone pages like the privacy notice.
+The content model is deliberately compact: a Post type backed by Author, Category and Tag, with a Code Block type for embedded snippets, a Prompt Block type for publishing the image prompt behind a cover, a Callout type for boxed asides, and a Glossary Term type for words explained in place. There's also a Page type for standalone pages like the privacy notice.
 
 The site is written in British English. Some posts also have a German translation, published post by post rather than site-wide: a translated post gets a second page under `/de/posts/`, and everything else stays English.
 
@@ -36,6 +36,7 @@ A recurring subject of the blog is the process of building and maintaining it. M
 - **Code Block**, embedded into post bodies for syntax-highlighted snippets. Optional filename and a language
 - **Prompt Block**, embedded into post bodies to publish the generative-image prompt behind a cover, with an optional label and image
 - **Callout**, embedded into post bodies to box a passage the author wants to stand out, with a short label. Its body takes text, links and lists only. A callout can be hidden from search, and its label and body can carry a German translation
+- **Glossary Term**, a word and its definition, up to 280 characters. Highlight a word in a post's body, link it to the entry, and the word opens its definition in place. Both can carry a German translation, and on a German page a term without one stays plain text
 - **Page**, standalone rich-text pages such as About and Privacy
 
 ## ✨ Features
@@ -137,8 +138,8 @@ One way to make a long random string is `openssl rand -hex 32`.
 ### 4. Import the content model
 
 The content model is the set of content types the site reads: Post, Author,
-Category, Tag, Page, and the Code Block, Prompt Block and Callout types that
-go inside a post. It is in `contentful/export.json`. Import it with:
+Category, Tag, Page, and the Code Block, Prompt Block, Callout and Glossary
+Term types that go inside a post. It is in `contentful/export.json`. Import it with:
 
 ```bash
 npm run import:contentful -- --space-id <your space id> --management-token <your management token>
@@ -160,9 +161,9 @@ npm run import:seed -- --space-id <your space id> --management-token <your manag
 ```
 
 This publishes three example posts, two authors, the three categories, two
-tags, an About and a Privacy page, and one of each embedded block. Between
-them they show every feature the site has, such as a table of contents, a
-numbered post, code, an image prompt and a callout. Every cover, portrait and
+tags, an About and a Privacy page, a glossary term, and one of each embedded
+block. Between them they show every feature the site has, such as a table of
+contents, a numbered post, code, an image prompt and a callout. Every cover, portrait and
 body image is the same placeholder picture, `contentful/seed-assets/placeholder.jpg`,
 which Contentful fetches from this repo on GitHub when you import.
 

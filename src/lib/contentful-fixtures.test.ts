@@ -217,7 +217,7 @@ const nodes = bodies.flatMap((body) => [...walk(body)]);
 const h2s = (body: RichTextNode) =>
   [...walk(body)].filter((n) => n.nodeType === "heading-2").length;
 
-/** Each embed in the entries' rich text whose target the seed lacks. */
+/** Each embed or linked entry in the rich text whose target the seed lacks. */
 function dangling(seeded: Entity[]): string[] {
   const ids = {
     Entry: new Set(seeded.map((e) => e.sys.id)),
@@ -227,7 +227,7 @@ function dangling(seeded: Entity[]): string[] {
     Object.values(entry.fields)
       .map((field) => field[L] as RichTextNode)
       .flatMap((value) => [...walk(value)])
-      .filter((n) => n.nodeType?.startsWith("embedded-"))
+      .filter((n) => /^embedded-|^entry-hyperlink$/.test(n.nodeType ?? ""))
       .map((n) => n.data?.target?.sys)
       .filter((t) => !ids[t?.linkType as "Entry"]?.has(t?.id ?? ""))
       .map((t) => `${entry.sys.id} -> ${t?.linkType} ${t?.id}`),

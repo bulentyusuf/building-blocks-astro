@@ -76,6 +76,9 @@
   --color-callout: #fff0b3;
   --color-callout-label: #241b1d;
   --color-callout-link: #241b1d;
+  /* A glossary note by its word. The edge shows in dark mode only. */
+  --color-term-note: #18181b;
+  --color-term-note-edge: transparent;
   /* Inline code is coloured text with no box, AAA on the page and the panel. */
   --color-code-ink: #17572f;
 
@@ -120,6 +123,8 @@
     --color-callout: #2f2e33;
     --color-callout-label: #ffe9a0;
     --color-callout-link: #f594a4;
+    --color-term-note: #3a393f;
+    --color-term-note-edge: #65646b;
     --color-edge-quiet: #403f44;
     --color-dots: #2a292d;
     /* At least 3:1 on the page, so a shadow reads as a stamp, not a glow. */
@@ -371,6 +376,95 @@ html:has(dialog:modal) {
   }
   & :where(code):not(:where([class~="not-prose"] *))::after {
     content: none;
+  }
+}
+
+/* A word with a glossary note: dotted, since a solid underline is a link. */
+@layer components {
+  .term {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted var(--color-brand-crimson) 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  .term:has(+ :popover-open) {
+    color: var(--color-brand-crimson);
+  }
+
+  @media (hover: hover) {
+    .term:hover {
+      color: var(--color-brand-crimson);
+    }
+  }
+
+  /* Docked to the foot of the screen where a browser cannot place it by the
+     word. Type is reset, since the word may sit in a heading or a table. */
+  .term-note {
+    position-anchor: auto;
+    inset: auto 0 0;
+    margin: 1rem auto;
+    width: calc(100vw - 2rem);
+    max-width: 21rem;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--color-term-note-edge);
+    border-radius: var(--radius-content);
+    background: var(--color-term-note);
+    color: #fff;
+    font: 400 1rem/1.5 var(--font-body);
+    letter-spacing: normal;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .term-note b {
+    display: block;
+    font-family: var(--font-ui);
+  }
+
+  @supports (position-area: bottom) {
+    .term-note {
+      inset: auto;
+      margin: 0.5rem 0;
+      width: max-content;
+      position-area: bottom span-right;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+
+  /* On phones, a sheet at the foot of a dimmed page. A popover's backdrop lets
+     taps through, so the page under it is switched off by hand. */
+  @media (width < 48rem) {
+    .term-note {
+      position-area: none;
+      inset: auto 0 0;
+      margin: 0;
+      width: auto;
+      max-width: none;
+      padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+      border-width: 2px 0 0;
+      border-radius: var(--radius-container) var(--radius-container) 0 0;
+      background: var(--color-card);
+      color: var(--color-brand-dark);
+      font-size: 1.125rem;
+    }
+
+    .term-note b {
+      margin-bottom: 0.25rem;
+      font-size: 1.25rem;
+    }
+
+    .term-note::backdrop {
+      background: rgb(0 0 0 / 0.35);
+    }
+
+    body:has(.term-note:popover-open) :is(a, button, summary) {
+      pointer-events: none;
+    }
   }
 }
 

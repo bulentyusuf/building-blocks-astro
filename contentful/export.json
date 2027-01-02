@@ -729,6 +729,51 @@
           "omitted": false
         }
       ]
+    },
+    {
+      "sys": {
+        "id": "glossaryTerm",
+        "type": "ContentType",
+        "publishedVersion": 1
+      },
+      "displayField": "term",
+      "name": "Glossary Term",
+      "description": "A word explained in place. Highlight the word in a post, link it to this entry, and readers can tap it for the definition.",
+      "fields": [
+        {
+          "id": "term",
+          "name": "Term",
+          "type": "Symbol",
+          "localized": true,
+          "required": true,
+          "validations": [
+            {
+              "size": {
+                "max": 64
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "definition",
+          "name": "Definition",
+          "type": "Text",
+          "localized": true,
+          "required": true,
+          "validations": [
+            {
+              "size": {
+                "max": 280
+              },
+              "message": "Keep it under 280 characters. It has to fit a small box on a phone."
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        }
+      ]
     }
   ],
   "tags": [],
@@ -1068,6 +1113,31 @@
         {
           "fieldId": "hideFromSearch",
           "widgetId": "boolean",
+          "widgetNamespace": "builtin"
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "default",
+        "type": "EditorInterface",
+        "contentType": {
+          "sys": {
+            "id": "glossaryTerm",
+            "type": "Link",
+            "linkType": "ContentType"
+          }
+        }
+      },
+      "controls": [
+        {
+          "fieldId": "term",
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "definition",
+          "widgetId": "multipleLine",
           "widgetNamespace": "builtin"
         }
       ]

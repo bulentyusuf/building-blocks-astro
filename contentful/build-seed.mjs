@@ -64,6 +64,13 @@ const linkTo = (uri, label) => ({
   content: [text(label)],
 });
 
+// A word linked to its glossary entry, which opens the definition in place.
+const term = (id, label) => ({
+  nodeType: "entry-hyperlink",
+  data: { target: link(id) },
+  content: [text(label)],
+});
+
 const heading3 = (value) => ({
   nodeType: "heading-3",
   data: {},
@@ -202,6 +209,12 @@ const entries = [
       ),
     ),
   }),
+  entry("term-rich-text", "glossaryTerm", {
+    term: loc("Rich text"),
+    definition: loc(
+      "Text that carries its own formatting, like bold, links and lists.",
+    ),
+  }),
   entry("post-first", "post", {
     title: loc("The first placeholder post"),
     slug: loc("first-placeholder-post"),
@@ -218,7 +231,8 @@ const entries = [
     // The showcase body. Five H2s clear MIN_HEADINGS in
     // src/lib/headings.ts with room to spare, and every branch of the
     // renderer appears once: a mark, an external link, a
-    // pull quote, an asset, a list, an H3, a rule and both embedded blocks.
+    // pull quote, a glossary term, an asset, a list, an H3, a rule and both
+    // embedded blocks.
     content: loc(
       doc(
         paragraph(
@@ -232,8 +246,10 @@ const entries = [
             "Contentful rich text documentation",
           ),
           text(
-            ", and an aside (in parentheses, the way this site does them). ",
+            ", an aside (in parentheses, the way this site does them), and some ",
           ),
+          term("term-rich-text", "rich text"),
+          text(" with a glossary note behind it. "),
           text(LOREM),
         ),
         quote(

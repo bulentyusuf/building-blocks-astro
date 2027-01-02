@@ -54,7 +54,8 @@ function within(own: string[], cards: string[]): string[] {
   return bytes <= TAG_BUDGET_BYTES ? all : [...new Set([...own, POSTS_TAG])];
 }
 
-/** A post page: the post, what its body embeds, the footer, the related cards. */
+/** A post page: the post, what its body embeds and explains, the footer, the
+ *  related cards. */
 export function postPageTags(
   post: Post,
   morePosts: ListPost[],
@@ -66,6 +67,7 @@ export function postPageTags(
       ...cardTags(post),
       ...ids(post.content.links.assets.block),
       ...ids(entries),
+      ...ids(post.content.links.entries?.hyperlink ?? []),
       ...ids(entries.map((e) => (e && "image" in e ? e.image : null))),
       ...footerTags(footer),
     ],
