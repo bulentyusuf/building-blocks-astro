@@ -365,7 +365,7 @@ html:has(dialog:modal) {
 
     & a:hover {
       text-decoration-color: currentColor;
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: 4px;
     }
   }
 
