@@ -356,6 +356,11 @@ html:has(dialog:modal) {
     transparent
   );
 
+  & a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
   /* A link's line is lighter until hovered, never absent: the crimson is too
      close to the ink to mark a link alone. Touch keeps it at full strength. */
   @media (hover: hover) {
@@ -392,24 +397,25 @@ html:has(dialog:modal) {
   }
 }
 
-/* A word with a glossary note: dotted, since a solid underline is a link, and
-   ink, since red, blue and green are how software marks a mistake. */
+/* A word with a glossary note takes its line from the links, at the same height
+   and weights. It is dotted, since a solid line is a link, and ink, since red,
+   blue and green are how software marks a mistake. */
 @layer components {
   .term {
     font: inherit;
     color: inherit;
     cursor: pointer;
-    text-decoration: underline dotted currentColor 2px;
-    text-underline-offset: 0.22em;
+    text-decoration: underline dotted currentColor 1px;
+    text-underline-offset: 0.18em;
   }
 
   .term:has(+ :popover-open) {
-    text-decoration: underline currentColor 2px;
+    text-decoration-thickness: 2px;
   }
 
   @media (hover: hover) {
     .term:hover {
-      text-decoration: underline currentColor 2px;
+      text-decoration-thickness: 2px;
     }
   }
 
