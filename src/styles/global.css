@@ -398,24 +398,25 @@ html:has(dialog:modal) {
 }
 
 /* A word with a glossary note takes its line from the links, at the same height
-   and weights. It is dotted, since a solid line is a link, and ink, since red,
-   blue and green are how software marks a mistake. */
+   and half a pixel thicker, since dots look fainter than a line. It is dotted,
+   since a solid line is a link, and ink, since red, blue and green are how
+   software marks a mistake. */
 @layer components {
   .term {
     font: inherit;
     color: inherit;
     cursor: pointer;
-    text-decoration: underline dotted currentColor 1px;
+    text-decoration: underline dotted currentColor 1.5px;
     text-underline-offset: 0.18em;
   }
 
   .term:has(+ :popover-open) {
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 2.5px;
   }
 
   @media (hover: hover) {
     .term:hover {
-      text-decoration-thickness: 2px;
+      text-decoration-thickness: 2.5px;
     }
   }
 
